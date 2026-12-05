@@ -66,7 +66,7 @@ export default function Hero({ lang }) {
     const typeLabel = tripType === 'outstation' ? 'Outstation Trip' : tripType === 'local' ? 'Local Day Rental' : 'Airport / Station Transfer';
     const destinationText = tripType === 'local' ? 'Local Madurai Sightseeing' : toCity;
 
-    const message = `*New Cab Booking Request - Madurai Best Travels*
+    const message = `*New Cab Booking Request - Tours and Travels in Madurai*
 ---------------------------------------
 🚖 *Trip Type:* ${typeLabel}
 📍 *Pickup Location:* ${fromCity}
@@ -157,7 +157,7 @@ Please confirm cab availability and total estimated fare. Thank you!`;
                   <>
                     நேர்மையான சேவை & <br />
                     <span className="text-amber-400">
-                      மதுரை பெஸ்ட் டிராவல்ஸ்
+                      டூர்ஸ் அண்ட் டிராவல்ஸ் இன் மதுரை
                     </span>
                   </>
                 ) : (

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUp, ShieldCheck, Clock, Award } from 'lucide-react';
 import { PHONE_NUMBER, PHONE_NUMBER_RAW, EMAIL_ADDRESS, ADDRESS } from '../data/taxiData';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -31,7 +32,7 @@ export default function Footer() {
               <span>Call: {PHONE_NUMBER}</span>
             </a>
             <a
-              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Madurai%20Best%20Travels,%20I%20want%20to%20book%20a%20cab`}
+              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20want%20to%20book%20a%20cab`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3.5 rounded-xl font-black flex items-center space-x-2 shadow-xl transition-all active:scale-95"
@@ -50,15 +51,11 @@ export default function Footer() {
           {/* Col 1: Brand & About (5 cols) */}
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-block py-1">
-              <img
-                src="/assets/logo.png"
-                alt="Madurai Best Travels - Travel with Trust"
-                className="h-16 sm:h-20 w-auto object-contain bg-white/5 rounded-2xl p-1.5 border border-white/10"
-              />
+              <BrandLogo variant="footer" />
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
-              Madurai's trusted tourist taxi and outstation cab provider offering safe temple pilgrimages, hill station holidays, round trips, and prompt airport transfers across South India.
+              Tours and Travels in Madurai is a trusted outstation cab & holiday tour provider offering safe temple pilgrimages, hill station holidays, round trips, and prompt airport transfers across South India.
             </p>
 
             {/* Quality Badges */}
@@ -167,7 +164,7 @@ export default function Footer() {
         {/* Bottom copyright & scroll-to-top */}
         <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-slate-400">
-            <p>© {new Date().getFullYear()} Madurai Best Travels. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Tours and Travels in Madurai. All rights reserved.</p>
             <span>•</span>
             <a 
               href="/sitemap.xml" 

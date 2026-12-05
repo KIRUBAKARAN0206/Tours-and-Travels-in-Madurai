@@ -11,7 +11,7 @@ export default function RoutesPage({ lang }) {
   );
 
   const handleBook = (route) => {
-    const text = `*Booking Request - Madurai Best Travels*
+    const text = `*Booking Request - Tours and Travels in Madurai*
 Route: ${route.from} to ${route.to}
 ---------------------------------------
 🛣️ Distance: ${route.distance} (~${route.duration})

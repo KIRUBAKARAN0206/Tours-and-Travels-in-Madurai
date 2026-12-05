@@ -33,7 +33,7 @@ export default function FareCalculator({ lang }) {
   };
 
   const handleBookCalculatedFare = () => {
-    const text = `*New Fare Quote Booking - Madurai Best Travels*
+    const text = `*New Fare Quote Booking - Tours and Travels in Madurai*
 ---------------------------------------
 📍 Route: ${route.from} ➔ ${route.to} (${isRoundTrip ? 'Round Trip' : 'One Way'})
 🚗 Vehicle: ${vehicleNames[vehicleType]}

@@ -9,7 +9,7 @@ import {
 
 export default function VehiclesPage({ lang }) {
   const handleQuickBook = (vehicleName, perDay, runningKm) => {
-    const text = encodeURIComponent(`Hi Madurai Best Travels, I am planning an outstation package trip (4-5 days) and interested in booking *${vehicleName}* (${perDay}/day + ${runningKm}). Please let me know vehicle availability and total fare estimate.`);
+    const text = encodeURIComponent(`Hi Tours and Travels in Madurai, I am planning an outstation package trip (4-5 days) and interested in booking *${vehicleName}* (${perDay}/day + ${runningKm}). Please let me know vehicle availability and total fare estimate.`);
     window.open(`https://wa.me/${PHONE_NUMBER_RAW}?text=${text}`, '_blank');
   };
 
@@ -192,7 +192,7 @@ export default function VehiclesPage({ lang }) {
               <span>Call {PHONE_NUMBER}</span>
             </a>
             <a
-              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Madurai%20Best%20Travels,%20I%20am%20planning%20a%204-day%20or%205-day%20outstation%20trip.%20Please%20share%20vehicle%20package%20options.`}
+              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20am%20planning%20a%204-day%20or%205-day%20outstation%20trip.%20Please%20share%20vehicle%20package%20options.`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black px-6 py-3.5 rounded-xl text-sm shadow-xl transition-all active:scale-95"

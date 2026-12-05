@@ -13,7 +13,7 @@ export default function TourPackages({ lang }) {
     : TOUR_PACKAGES.filter((p) => p.category === activeCategory);
 
   const handleEnquire = (pkg) => {
-    const text = encodeURIComponent(`Hi Madurai Best Travels, I am interested in the *${pkg.title}* (${pkg.duration} - Starting ${pkg.price}). Please share the package itinerary, vehicle options, and cost details.`);
+    const text = encodeURIComponent(`Hi Tours and Travels in Madurai, I am interested in the *${pkg.title}* (${pkg.duration} - Starting ${pkg.price}). Please share the package itinerary, vehicle options, and cost details.`);
     window.open(`https://wa.me/${PHONE_NUMBER_RAW}?text=${text}`, '_blank');
   };
 

@@ -37,7 +37,7 @@ export default function WhyChooseUs({ lang }) {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
-            <span>{lang === 'ta' ? 'எங்கள் சிறப்பம்சங்கள்' : 'Why Madurai Best Travels'}</span>
+            <span>{lang === 'ta' ? 'எங்கள் சிறப்பம்சங்கள்' : 'Why Tours and Travels in Madurai'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
             {lang === 'ta' ? 'ஏன் எங்களை நீங்கள் தேர்ந்தெடுக்க வேண்டும்?' : 'Why Thousands of Travelers Trust Us'}

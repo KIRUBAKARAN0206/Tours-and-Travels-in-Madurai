@@ -9,7 +9,7 @@ import { POPULAR_ROUTES, VEHICLES, TOUR_PACKAGES, TESTIMONIALS, PHONE_NUMBER, PH
 
 export default function HomePage({ lang }) {
   const handleQuickWhatsApp = (itemTitle) => {
-    const text = encodeURIComponent(`Hi Madurai Best Travels, I am interested in booking: *${itemTitle}*. Please share cab availability & fare details.`);
+    const text = encodeURIComponent(`Hi Tours and Travels in Madurai, I am interested in booking: *${itemTitle}*. Please share cab availability & fare details.`);
     window.open(`https://wa.me/${PHONE_NUMBER_RAW}?text=${text}`, '_blank');
   };
 
@@ -531,7 +531,7 @@ export default function HomePage({ lang }) {
               <span>Call: {PHONE_NUMBER}</span>
             </a>
             <a
-              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Madurai%20Best%20Taxi,%20I%20want%20to%20plan%20a%20custom%20tour`}
+              href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20want%20to%20plan%20a%20custom%20tour`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center space-x-2 text-base"

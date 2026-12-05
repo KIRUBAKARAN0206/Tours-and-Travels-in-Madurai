@@ -52,7 +52,7 @@ export default function AboutPage() {
       
       {/* 1. Page Banner - Thirumalai Nayakkar Palace (Full HD) */}
       <PageBanner
-        title="About Madurai Best Travels"
+        title="About Tours and Travels in Madurai"
         subtitle="Dedicated to safe, transparent, and memorable travel experiences across Madurai, Tamil Nadu & South India since 2015."
         badge="Trusted Travel Partner"
         bgImage="/assets/unique/thirumalai_banner_hd.jpg"
@@ -77,7 +77,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="text-slate-600 text-base leading-relaxed">
-              Founded in the sacred Temple City of Madurai, <strong>Madurai Best Travels</strong> was established with a clear mission: to provide families, tourists, and pilgrims with dependable, honest, and comfortable cab services without the stress of hidden charges.
+              Founded in the sacred Temple City of Madurai, <strong>Tours and Travels in Madurai</strong> was established with a clear mission: to provide families, tourists, and pilgrims with dependable, honest, and comfortable cab services without the stress of hidden charges.
             </p>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -133,7 +133,7 @@ export default function AboutPage() {
               <span>Our Core Standards</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Why Customers Rely on Madurai Best Travels
+              Why Customers Rely on Tours and Travels in Madurai
             </h3>
             <p className="text-slate-600 text-sm mt-1.5">
               Every trip is handled with personalized care, high hygiene standards, and total punctuality.
@@ -199,7 +199,7 @@ export default function AboutPage() {
                 Official Head Office
               </span>
               <h3 className="text-2xl font-black text-slate-900">
-                Madurai Best Travels Booking Desk
+                Tours and Travels in Madurai Booking Desk
               </h3>
               <div className="flex items-start space-x-2 text-slate-600 text-sm">
                 <MapPin className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
@@ -219,7 +219,7 @@ export default function AboutPage() {
                 <span>Call {PHONE_NUMBER}</span>
               </a>
               <a
-                href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Madurai%20Best%20Travels,%20I%20am%20interested%20in%20booking%20a%20cab.`}
+                href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20am%20interested%20in%20booking%20a%20cab.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-6 py-3.5 rounded-xl text-sm text-center shadow flex items-center justify-center space-x-2 transition-transform active:scale-95"

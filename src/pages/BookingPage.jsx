@@ -45,7 +45,7 @@ export default function BookingPage() {
 
     const dropLocationText = tripType === 'local' ? 'Local Madurai Sightseeing' : toCity;
 
-    const message = `*NEW CAB BOOKING - MADURAI BEST TRAVELS*
+    const message = `*NEW CAB BOOKING - TOURS AND TRAVELS IN MADURAI*
 ━━━━━━━━━━━━━━━━━━━━━━━━
 🎫 *Booking ID:* #${refId}
 🚖 *Trip Type:* ${tripTypeNames[tripType]}
@@ -98,7 +98,7 @@ Please confirm cab availability & dispatch driver details. Thank you!`;
                 <span className="text-xs text-slate-500 font-semibold hidden sm:inline">Zero Surge Pricing</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-2">
-                Madurai Best Travels Booking Desk
+                Tours and Travels in Madurai Booking Desk
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
                 Fill your travel details below for instant confirmed booking and fare quote.

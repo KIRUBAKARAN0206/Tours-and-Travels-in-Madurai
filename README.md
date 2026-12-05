@@ -1,6 +1,6 @@
-# Madurai Best Taxi - Official Website
+# Tours and Travels in Madurai - Official Website
 
-A modern, high-performance website for **Madurai Best Taxi**, inspired by and modeled after `maduraitourtaxi.com`.
+A modern, high-performance website for **Tours and Travels in Madurai**.
 
 ## 🚖 Features
 - **Instant Cab Booking Engine:**
@@ -22,7 +22,7 @@ A modern, high-performance website for **Madurai Best Taxi**, inspired by and mo
 
 ## 🚀 How to Run Locally
 
-1. Open PowerShell in `G:\Madurai Best Taxi`:
+1. Open PowerShell in `G:\Tours and Travels in Madurai`:
    ```bash
    npm run dev
    ```

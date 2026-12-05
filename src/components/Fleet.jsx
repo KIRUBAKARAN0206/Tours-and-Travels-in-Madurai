@@ -6,7 +6,7 @@ export default function Fleet({ lang }) {
   const [tariffMode, setTariffMode] = useState('outstation'); // 'outstation' | 'dayRent' | 'airport'
 
   const handleBookVehicle = (title, details) => {
-    const text = encodeURIComponent(`Hi Madurai Best Travels, I am interested in booking *${title}* (${details}). Please let me know cab availability and confirm my booking.`);
+    const text = encodeURIComponent(`Hi Tours and Travels in Madurai, I am interested in booking *${title}* (${details}). Please let me know cab availability and confirm my booking.`);
     window.open(`https://wa.me/${PHONE_NUMBER_RAW}?text=${text}`, '_blank');
   };
 

@@ -1,6 +1,6 @@
 {
     "version": "1.0.0",
-    "name": "madurai-best-taxi",
+    "name": "tours-and-travels-in-madurai",
     "scripts": {
         "preview": "vite preview",
         "build": "vite build",

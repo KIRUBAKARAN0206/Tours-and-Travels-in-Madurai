@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Star } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export default function SplashLoader() {
   const [loading, setLoading] = useState(true);
@@ -47,7 +48,7 @@ export default function SplashLoader() {
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-b from-slate-950 via-[#0a0f1d] to-slate-950 text-white select-none transition-all duration-700 ease-out ${
         exiting ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
       }`}
-      aria-label="Welcome to Madurai Best Travels"
+      aria-label="Welcome to Tours and Travels in Madurai"
     >
       {/* Background Adiyogi Shiva Atmospheric Backdrop - Bright, Vivid & Clear */}
       <div 
@@ -73,16 +74,13 @@ export default function SplashLoader() {
       {/* Main Animated Logo (Pure Logo - No Box Container) */}
       <div className="relative z-10 flex flex-col items-center px-6 max-w-lg w-full text-center">
         
-        {/* Pure Logo with Ambient Glow & Float Animation */}
+        {/* Pure Typographic & Emblem Logo (No Box Container) */}
         <div className="relative mb-6 flex items-center justify-center">
-          {/* Subtle golden aura behind the pure logo */}
+          {/* Subtle golden aura behind the logo */}
           <div className="absolute inset-0 bg-amber-400/20 rounded-full blur-2xl animate-pulse pointer-events-none" />
-          
-          <img
-            src="/assets/logo.png"
-            alt="Madurai Best Travels Logo"
-            className="relative z-10 w-72 sm:w-96 md:w-[420px] max-w-[85vw] h-auto object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.95)] transform transition-transform duration-1000 scale-100 animate-float"
-          />
+          <div className="relative z-10">
+            <BrandLogo variant="splash" />
+          </div>
         </div>
 
         {/* Brand Tagline & Rating */}
