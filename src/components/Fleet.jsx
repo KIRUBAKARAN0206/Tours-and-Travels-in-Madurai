@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Users, Briefcase, Wind, Check, MessageCircle, Sparkles, Plane, Car, Clock } from 'lucide-react';
 import { VEHICLES, CITY_AIRPORT_PACKAGES, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 export default function Fleet({ lang }) {
   const [tariffMode, setTariffMode] = useState('outstation'); // 'outstation' | 'dayRent' | 'airport'
@@ -20,7 +22,7 @@ export default function Fleet({ lang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
             <span>{lang === 'ta' ? 'எங்கள் வாகனங்கள் & கட்டணம்' : 'Our Tariffs & Fleet'}</span>
@@ -35,52 +37,54 @@ export default function Fleet({ lang }) {
               : 'Spotless AC sedans, family SUVs, Innova Crysta, and luxury Tempo Travellers at guaranteed lowest tariffs.'}
           </p>
 
-          {/* 3 Tariff Switchers: Outstation, Day Rental, Airport Package - Responsive for mobile */}
+          {/* 3 Tariff Switchers with animated sliding pill */}
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center p-1.5 gap-1.5 bg-white/90 backdrop-blur-md border-2 border-slate-200/90 rounded-2xl shadow-lg max-w-xl mx-auto">
-            <button
-              onClick={() => setTariffMode('outstation')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-black transition-all ${
-                tariffMode === 'outstation'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md sm:scale-105'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              <Car className="w-4 h-4 shrink-0" />
-              <span>Outstation (Per Km)</span>
-            </button>
-            <button
-              onClick={() => setTariffMode('dayRent')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-black transition-all ${
-                tariffMode === 'dayRent'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md sm:scale-105'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              <Clock className="w-4 h-4 shrink-0" />
-              <span>Day Rental (Per Day)</span>
-            </button>
-            <button
-              onClick={() => setTariffMode('airport')}
-              className={`flex items-center justify-center space-x-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-black transition-all ${
-                tariffMode === 'airport'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md sm:scale-105'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-              }`}
-            >
-              <Plane className="w-4 h-4 shrink-0" />
-              <span>Airport / City (20 Km)</span>
-            </button>
+            {[
+              { id: 'outstation', label: 'Outstation (Per Km)', Icon: Car },
+              { id: 'dayRent', label: 'Day Rental (Per Day)', Icon: Clock },
+              { id: 'airport', label: 'Airport / City (20 Km)', Icon: Plane },
+            ].map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                onClick={() => setTariffMode(id)}
+                className={`relative flex items-center justify-center space-x-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-black transition-colors cursor-pointer ${
+                  tariffMode === id
+                    ? 'text-slate-950'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                {tariffMode === id && (
+                  <motion.span
+                    layoutId="fleet-tariff-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 bg-gradient-to-r from-amber-500 to-yellow-400 rounded-xl shadow-md"
+                  />
+                )}
+                <Icon className="w-4 h-4 shrink-0 relative z-10" />
+                <span className="relative z-10">{label}</span>
+              </button>
+            ))}
           </div>
-        </div>
+        </MotionReveal>
 
         {/* 1. Airport Package View */}
-        {tariffMode === 'airport' && (
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            {CITY_AIRPORT_PACKAGES.map((pkg, idx) => (
-              <div
-                key={pkg.id}
-                className="bg-white/95 backdrop-blur-sm border-2 border-amber-400 rounded-3xl p-8 shadow-xl flex flex-col justify-between transform hover:-translate-y-2 transition-all duration-300"
-              >
+        <AnimatePresence mode="wait">
+          {tariffMode === 'airport' ? (
+            <motion.div
+              key="airport"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <StaggerContainer className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                {CITY_AIRPORT_PACKAGES.map((pkg) => (
+                  <StaggerItem key={pkg.id}>
+                    <motion.div
+                      whileHover={{ y: -8 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                      className="h-full bg-white/95 backdrop-blur-sm border-2 border-amber-400 rounded-3xl p-8 shadow-xl flex flex-col justify-between"
+                    >
                 <div>
                   <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                     <span className="text-xs font-black uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-md border border-amber-300">
@@ -122,32 +126,43 @@ export default function Fleet({ lang }) {
                 </div>
 
                 <div className="pt-6">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handleBookVehicle(pkg.name, `₹${pkg.baseFare} Base Fare`)}
-                    className="w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-4 rounded-xl transition-all active:scale-95 shadow-lg flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                    className="btn-shine w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 fill-white" />
                     <span>Book Airport Package on WhatsApp</span>
-                  </button>
+                  </motion.button>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+                    </motion.div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </motion.div>
+          ) : (
+            /* 2. Vehicles Grid (Outstation & Day Rental) */
+            <motion.div
+              key={tariffMode}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {VEHICLES.map((vehicle) => {
+                  const isOutstation = tariffMode === 'outstation';
 
-        {/* 2. Vehicles Grid (Outstation & Day Rental) */}
-        {tariffMode !== 'airport' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {VEHICLES.map((vehicle) => {
-              const isOutstation = tariffMode === 'outstation';
-
-              return (
-                <div
-                  key={vehicle.id}
-                  className={`group bg-white/95 backdrop-blur-sm rounded-3xl p-6 transition-all duration-500 hover:shadow-2xl flex flex-col justify-between border-2 transform hover:-translate-y-2 ${
-                    vehicle.recommended ? 'border-amber-400 shadow-xl' : 'border-slate-200/90 hover:border-amber-400 shadow-md'
-                  }`}
-                >
+                  return (
+                    <StaggerItem key={vehicle.id}>
+                      <motion.div
+                        whileHover={{ y: -8 }}
+                        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                        className={`h-full group bg-white/95 backdrop-blur-sm rounded-3xl p-6 transition-shadow duration-300 hover:shadow-2xl flex flex-col justify-between border-2 ${
+                          vehicle.recommended ? 'border-amber-400 shadow-xl' : 'border-slate-200/90 hover:border-amber-400 shadow-md'
+                        }`}
+                      >
                   <div>
                     {/* Vehicle Cutout Photo Card with Podium Glow */}
                     <div className="relative h-56 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 via-slate-100 to-amber-100/40 flex items-center justify-center p-4 border border-amber-200/50 shadow-inner group-hover:scale-[1.02] transition-transform">
@@ -270,19 +285,24 @@ export default function Fleet({ lang }) {
 
                   {/* Book Button */}
                   <div className="pt-5">
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleBookVehicle(vehicle.name, isOutstation ? vehicle.outstation.rate : vehicle.dayRental.perDay)}
-                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-all duration-300 active:scale-95 shadow-md text-sm cursor-pointer"
+                      className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-colors duration-300 shadow-md text-sm cursor-pointer"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Book {vehicle.name} on WhatsApp</span>
-                    </button>
+                    </motion.button>
                   </div>
-                </div>
+                </motion.div>
+              </StaggerItem>
               );
             })}
-          </div>
-        )}
+          </StaggerContainer>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
       </div>
     </section>

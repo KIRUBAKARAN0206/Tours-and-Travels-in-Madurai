@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { 
   ArrowRight, Sparkles, Shield, Clock, Award, CheckCircle, 
   Navigation, Car, Users, Briefcase, Wind, MessageCircle, Phone, Star, MapPin
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import { POPULAR_ROUTES, VEHICLES, TOUR_PACKAGES, TESTIMONIALS, PHONE_NUMBER, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal, StaggerContainer, StaggerItem, AnimatedCounter } from '../components/MotionPrimitives';
 
 export default function HomePage({ lang }) {
   const handleQuickWhatsApp = (itemTitle) => {
@@ -22,53 +24,61 @@ export default function HomePage({ lang }) {
       {/* 2. Colorful Trust Value Proposition Cards */}
       <section className="py-10 bg-white/80 backdrop-blur-md border-y border-slate-200/80 relative z-10 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <StaggerContainer stagger={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             
             {/* Card 1 - Transparent (Amber) */}
-            <div className="bg-gradient-to-br from-amber-500/10 via-amber-50/50 to-white border-2 border-amber-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center shrink-0 text-slate-950 shadow-md">
-                <Shield className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-base font-black text-slate-900">100% Transparent</h4>
-                <p className="text-xs text-amber-900/80 font-semibold">Zero hidden toll & return charges</p>
-              </div>
-            </div>
+            <StaggerItem>
+              <motion.div whileHover={{ y: -5 }} className="h-full bg-gradient-to-br from-amber-500/10 via-amber-50/50 to-white border-2 border-amber-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center shrink-0 text-slate-950 shadow-md">
+                  <Shield className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-base font-black text-slate-900">100% Transparent</h4>
+                  <p className="text-xs text-amber-900/80 font-semibold">Zero hidden toll & return charges</p>
+                </div>
+              </motion.div>
+            </StaggerItem>
 
             {/* Card 2 - Punctual (Emerald) */}
-            <div className="bg-gradient-to-br from-emerald-500/10 via-emerald-50/50 to-white border-2 border-emerald-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shrink-0 text-white shadow-md">
-                <Clock className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-base font-black text-slate-900">24/7 On-Time</h4>
-                <p className="text-xs text-emerald-900/80 font-semibold">Guaranteed doorstep pickup</p>
-              </div>
-            </div>
+            <StaggerItem>
+              <motion.div whileHover={{ y: -5 }} className="h-full bg-gradient-to-br from-emerald-500/10 via-emerald-50/50 to-white border-2 border-emerald-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shrink-0 text-white shadow-md">
+                  <Clock className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-base font-black text-slate-900">24/7 On-Time</h4>
+                  <p className="text-xs text-emerald-900/80 font-semibold">Guaranteed doorstep pickup</p>
+                </div>
+              </motion.div>
+            </StaggerItem>
 
             {/* Card 3 - Verified (Blue) */}
-            <div className="bg-gradient-to-br from-blue-500/10 via-blue-50/50 to-white border-2 border-blue-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shrink-0 text-white shadow-md">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-base font-black text-slate-900">Verified Chauffeurs</h4>
-                <p className="text-xs text-blue-900/80 font-semibold">Courteous & expert locals</p>
-              </div>
-            </div>
+            <StaggerItem>
+              <motion.div whileHover={{ y: -5 }} className="h-full bg-gradient-to-br from-blue-500/10 via-blue-50/50 to-white border-2 border-blue-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shrink-0 text-white shadow-md">
+                  <Award className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-base font-black text-slate-900">Verified Chauffeurs</h4>
+                  <p className="text-xs text-blue-900/80 font-semibold">Courteous & expert locals</p>
+                </div>
+              </motion.div>
+            </StaggerItem>
 
             {/* Card 4 - Sanitized (Purple) */}
-            <div className="bg-gradient-to-br from-purple-500/10 via-purple-50/50 to-white border-2 border-purple-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center shrink-0 text-white shadow-md">
-                <CheckCircle className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-base font-black text-slate-900">Sanitized Cabs</h4>
-                <p className="text-xs text-purple-900/80 font-semibold">Spotless AC, fresh cabins</p>
-              </div>
-            </div>
+            <StaggerItem>
+              <motion.div whileHover={{ y: -5 }} className="h-full bg-gradient-to-br from-purple-500/10 via-purple-50/50 to-white border-2 border-purple-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center shrink-0 text-white shadow-md">
+                  <CheckCircle className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-base font-black text-slate-900">Sanitized Cabs</h4>
+                  <p className="text-xs text-purple-900/80 font-semibold">Spotless AC, fresh cabins</p>
+                </div>
+              </motion.div>
+            </StaggerItem>
 
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -79,7 +89,7 @@ export default function HomePage({ lang }) {
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-400/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14">
+          <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between mb-14">
             <div>
               <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-spin" />
@@ -93,16 +103,18 @@ export default function HomePage({ lang }) {
                 Transparent one-way drop fares & round-trip tariffs with zero empty return toll burden.
               </p>
             </div>
-            <Link
-              to="/routes"
-              className="mt-6 md:mt-0 inline-flex items-center space-x-2 bg-white hover:bg-amber-400 hover:text-slate-950 text-slate-900 px-6 py-3 rounded-2xl font-black text-sm border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-xl transition-all group"
-            >
-              <span>Explore All Routes</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                to="/routes"
+                className="mt-6 md:mt-0 inline-flex items-center space-x-2 bg-white hover:bg-amber-400 hover:text-slate-950 text-slate-900 px-6 py-3 rounded-2xl font-black text-sm border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-xl transition-all group"
+              >
+                <span>Explore All Routes</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
+          </MotionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
             {POPULAR_ROUTES.slice(0, 4).map((route, idx) => {
               const badges = [
                 { label: '🔥 Most Booked', color: 'bg-amber-500 text-slate-950' },
@@ -113,10 +125,12 @@ export default function HomePage({ lang }) {
               const badge = badges[idx % badges.length];
 
               return (
-                <div
-                  key={route.id}
-                  className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-2"
-                >
+                <StaggerItem key={route.id}>
+                  <motion.div
+                    whileHover={{ y: -8 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                    className="h-full group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between"
+                  >
                   <div>
                     <div className="relative h-52 overflow-hidden">
                       <img
@@ -156,18 +170,21 @@ export default function HomePage({ lang }) {
                   </div>
 
                   <div className="p-5 pt-0">
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleQuickWhatsApp(`Madurai to ${route.to} Outstation Taxi`)}
-                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-bold py-3 rounded-xl text-xs transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
+                      className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-bold py-3 rounded-xl text-xs transition-colors duration-300 shadow-md cursor-pointer"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>Book on WhatsApp</span>
-                    </button>
+                    </motion.button>
                   </div>
-                </div>
+                </motion.div>
+              </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -180,7 +197,7 @@ export default function HomePage({ lang }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14">
+          <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between mb-14">
             <div>
               <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
                 <Car className="w-4 h-4 fill-slate-950" />
@@ -194,21 +211,25 @@ export default function HomePage({ lang }) {
                 Spotless AC sedans, family SUVs, and luxury Tempo Travellers tailored for every group size.
               </p>
             </div>
-            <Link
-              to="/vehicles"
-              className="mt-6 md:mt-0 inline-flex items-center space-x-2 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 px-6 py-3 rounded-2xl font-black text-sm shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
-            >
-              <span>View Full Fleet & Tariffs</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {VEHICLES.slice(0, 3).map((v) => (
-              <div
-                key={v.id}
-                className="group relative bg-white/95 rounded-3xl p-6 border-2 border-slate-200/90 hover:border-amber-400 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col justify-between"
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                to="/vehicles"
+                className="btn-shine mt-6 md:mt-0 inline-flex items-center space-x-2 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 px-6 py-3 rounded-2xl font-black text-sm shadow-lg hover:shadow-xl transition-shadow"
               >
+                <span>View Full Fleet & Tariffs</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </MotionReveal>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {VEHICLES.slice(0, 3).map((v) => (
+              <StaggerItem key={v.id}>
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                  className="h-full group relative bg-white/95 rounded-3xl p-6 border-2 border-slate-200/90 hover:border-amber-400 shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between"
+                >
                 <div>
                   {/* Glowing Vehicle Display Podium */}
                   <div className="relative h-52 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-50 via-slate-100 to-amber-100/40 p-4 flex items-center justify-center border border-amber-200/50 shadow-inner group-hover:scale-[1.02] transition-transform">
@@ -286,18 +307,19 @@ export default function HomePage({ lang }) {
                   </Link>
                   <button
                     onClick={() => handleQuickWhatsApp(`${v.name} Booking`)}
-                    className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-3 rounded-xl text-xs transition-all flex items-center justify-center space-x-1 shadow-md active:scale-95 cursor-pointer"
+                    className="btn-shine flex-1 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black py-3 rounded-xl text-xs transition-all flex items-center justify-center space-x-1 shadow-md active:scale-95 cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
                     <span>WhatsApp</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
+            </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
           {/* 4-Day & 5-Day Outstation Tour Special Callout Box */}
-          <div className="mt-12 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400 shadow-2xl relative overflow-hidden">
+          <MotionReveal className="mt-12 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-8 border-2 border-amber-400 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none" />
             
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
@@ -334,7 +356,7 @@ export default function HomePage({ lang }) {
                 </Link>
               </div>
             </div>
-          </div>
+          </MotionReveal>
 
         </div>
       </section>
@@ -346,7 +368,7 @@ export default function HomePage({ lang }) {
         <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14">
+          <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between mb-14">
             <div>
               <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-rose-600" />
@@ -360,16 +382,18 @@ export default function HomePage({ lang }) {
                 All-inclusive cab tours covering Meenakshi Temple, Rameswaram, Kodaikanal, and Munnar.
               </p>
             </div>
-            <Link
-              to="/packages"
-              className="mt-6 md:mt-0 inline-flex items-center space-x-2 bg-white hover:bg-amber-400 hover:text-slate-950 text-slate-900 px-6 py-3 rounded-2xl font-black text-sm border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-xl transition-all group"
-            >
-              <span>Explore All Tour Packages</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                to="/packages"
+                className="mt-6 md:mt-0 inline-flex items-center space-x-2 bg-white hover:bg-amber-400 hover:text-slate-950 text-slate-900 px-6 py-3 rounded-2xl font-black text-sm border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-xl transition-all group"
+              >
+                <span>Explore All Tour Packages</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
+          </MotionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {TOUR_PACKAGES.slice(0, 3).map((pkg, idx) => {
               const themeStyles = [
                 { badge: '🏛️ Sacred Darshan', color: 'bg-amber-500 text-slate-950' },
@@ -379,10 +403,12 @@ export default function HomePage({ lang }) {
               const theme = themeStyles[idx % themeStyles.length];
 
               return (
-                <div
-                  key={pkg.id}
-                  className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-2"
-                >
+                <StaggerItem key={pkg.id}>
+                  <motion.div
+                    whileHover={{ y: -8 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                    className="h-full group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between"
+                  >
                   <div>
                     <div className="relative h-56 overflow-hidden">
                       <img
@@ -429,18 +455,21 @@ export default function HomePage({ lang }) {
                   </div>
 
                   <div className="p-6 pt-0">
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleQuickWhatsApp(`${pkg.title} Tour Package`)}
-                      className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-bold py-3.5 rounded-xl text-xs transition-all duration-300 shadow-md active:scale-95 cursor-pointer"
+                      className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-bold py-3.5 rounded-xl text-xs transition-colors duration-300 shadow-md cursor-pointer"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Book Tour Package on WhatsApp</span>
-                    </button>
+                    </motion.button>
                   </div>
-                </div>
+                </motion.div>
+              </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -451,7 +480,7 @@ export default function HomePage({ lang }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
-            <div className="lg:col-span-6 space-y-4">
+            <MotionReveal direction="right" className="lg:col-span-6 space-y-4">
               <span className="text-xs font-black uppercase tracking-widest text-amber-400 bg-amber-400/20 px-3.5 py-1 rounded-full border border-amber-400/30">
                 Madurai's Trusted Travel Partner
               </span>
@@ -464,18 +493,22 @@ export default function HomePage({ lang }) {
               
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
-                  <span className="block text-2xl font-black text-amber-400">15,000+</span>
+                  <span className="block text-2xl font-black text-amber-400">
+                    <AnimatedCounter value={15000} suffix="+" />
+                  </span>
                   <span className="text-xs text-slate-300 font-semibold">Tours Completed</span>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
-                  <span className="block text-2xl font-black text-amber-400">50+</span>
+                  <span className="block text-2xl font-black text-amber-400">
+                    <AnimatedCounter value={50} suffix="+" />
+                  </span>
                   <span className="text-xs text-slate-300 font-semibold">Sanitized Cabs</span>
                 </div>
               </div>
-            </div>
+            </MotionReveal>
 
-            <div className="lg:col-span-6 space-y-4">
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 space-y-3">
+            <MotionReveal direction="left" delay={0.1} className="lg:col-span-6 space-y-4">
+              <motion.div whileHover={{ y: -4 }} className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 space-y-3">
                 <div className="flex items-center space-x-1 text-amber-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-400" />
@@ -488,9 +521,9 @@ export default function HomePage({ lang }) {
                 <div className="text-xs font-bold text-amber-400">
                   — Senthil Kumar (Chennai)
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 space-y-3">
+              <motion.div whileHover={{ y: -4 }} className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 space-y-3">
                 <div className="flex items-center space-x-1 text-amber-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-400" />
@@ -503,16 +536,16 @@ export default function HomePage({ lang }) {
                 <div className="text-xs font-bold text-amber-400">
                   — Priya & Family (Bangalore)
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </MotionReveal>
 
           </div>
         </div>
       </section>
 
       {/* 7. Direct Contact Call-out Banner */}
-      <section className="py-16 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 text-center relative overflow-hidden shadow-xl">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
+      <section className="py-16 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 animate-gradient text-slate-950 text-center relative overflow-hidden shadow-xl">
+        <MotionReveal className="max-w-4xl mx-auto px-4 relative z-10">
           <span className="text-xs font-black uppercase tracking-widest bg-slate-950 text-amber-400 px-3.5 py-1 rounded-full shadow-md">
             24/7 Live Booking Support
           </span>
@@ -523,24 +556,28 @@ export default function HomePage({ lang }) {
             Speak directly with our Madurai travel desk for instant custom itinerary, discounted round trips, and immediate dispatch.
           </p>
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <a
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               href={`tel:${PHONE_NUMBER_RAW}`}
-              className="bg-slate-950 hover:bg-slate-900 text-amber-400 font-black px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center space-x-2 text-base"
+              className="btn-shine bg-slate-950 hover:bg-slate-900 text-amber-400 font-black px-8 py-4 rounded-2xl shadow-xl flex items-center space-x-2 text-base"
             >
               <Phone className="w-5 h-5 fill-amber-400" />
               <span>Call: {PHONE_NUMBER}</span>
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20want%20to%20plan%20a%20custom%20tour`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center space-x-2 text-base"
+              className="btn-shine bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-xl flex items-center space-x-2 text-base"
             >
               <MessageCircle className="w-5 h-5 fill-white" />
               <span>WhatsApp Booking</span>
-            </a>
+            </motion.a>
           </div>
-        </div>
+        </MotionReveal>
       </section>
 
     </div>

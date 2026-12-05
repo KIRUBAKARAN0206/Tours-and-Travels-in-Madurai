@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUp, ShieldCheck, Clock, Award } from 'lucide-react';
 import { PHONE_NUMBER, PHONE_NUMBER_RAW, EMAIL_ADDRESS, ADDRESS } from '../data/taxiData';
 import BrandLogo from './BrandLogo';
+import { MotionReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -13,7 +15,7 @@ export default function Footer() {
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 text-sm relative overflow-hidden">
       
       {/* Top CTA Ribbon - Vibrant Brand Amber Gradient */}
-      <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 py-10 px-4 shadow-md">
+      <MotionReveal direction="up" distance={20} className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 animate-gradient text-slate-950 py-10 px-4 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <h3 className="text-2xl sm:text-3xl font-black tracking-tight">
@@ -24,32 +26,36 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center md:justify-end">
-            <a
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
               href={`tel:${PHONE_NUMBER_RAW}`}
-              className="bg-slate-950 text-amber-400 hover:bg-slate-900 px-6 py-3.5 rounded-xl font-black flex items-center space-x-2 shadow-xl transition-all active:scale-95"
+              className="btn-shine bg-slate-950 text-amber-400 hover:bg-slate-900 px-6 py-3.5 rounded-xl font-black flex items-center space-x-2 shadow-xl transition-colors"
             >
               <Phone className="w-4 h-4 fill-amber-400" />
               <span>Call: {PHONE_NUMBER}</span>
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
               href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20want%20to%20book%20a%20cab`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3.5 rounded-xl font-black flex items-center space-x-2 shadow-xl transition-all active:scale-95"
+              className="btn-shine bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3.5 rounded-xl font-black flex items-center space-x-2 shadow-xl transition-colors"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>WhatsApp Booking</span>
-            </a>
+            </motion.a>
           </div>
         </div>
-      </div>
+      </MotionReveal>
 
-      {/* Main Footer - 3 Clean Columns (Popular Routes Removed) */}
+      {/* Main Footer - 3 Clean Columns */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <StaggerContainer stagger={0.1} className="grid grid-cols-1 md:grid-cols-12 gap-10">
           
           {/* Col 1: Brand & About (5 cols) */}
-          <div className="md:col-span-5 space-y-4">
+          <StaggerItem className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-block py-1">
               <BrandLogo variant="footer" />
             </Link>
@@ -73,71 +79,71 @@ export default function Footer() {
                 <span>Fixed Transparent Tariff</span>
               </span>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Col 2: Quick Links (3 cols) */}
-          <div className="md:col-span-3 space-y-3">
+          <StaggerItem className="md:col-span-3 space-y-3">
             <h4 className="text-white font-black text-xs tracking-wider uppercase border-b border-slate-800 pb-2">
               Quick Navigation
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <Link to="/book" className="text-amber-400 font-bold hover:text-white transition-colors flex items-center space-x-1.5">
+                <Link to="/book" className="text-amber-400 font-bold hover:text-white transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-400 font-black">★</span>
                   <span>Book a Cab Online</span>
                 </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>Home</span>
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/about" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>About Us</span>
                 </Link>
               </li>
               <li>
-                <Link to="/routes" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/routes" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>Popular Outstation Routes</span>
                 </Link>
               </li>
               <li>
-                <Link to="/vehicles" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/vehicles" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>Vehicles & Tariff Chart</span>
                 </Link>
               </li>
               <li>
-                <Link to="/packages" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/packages" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>Holiday & Temple Packages</span>
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
+                <Link to="/contact" className="hover:text-amber-400 transition-all hover:translate-x-1 flex items-center space-x-1.5">
                   <span className="text-amber-500 font-bold">›</span>
                   <span>Contact Desk</span>
                 </Link>
               </li>
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Col 3: Official Head Office & Booking Desk (4 cols) */}
-          <div className="md:col-span-4 space-y-3">
+          <StaggerItem className="md:col-span-4 space-y-3">
             <h4 className="text-white font-black text-xs tracking-wider uppercase border-b border-slate-800 pb-2">
               Head Office & Booking Desk
             </h4>
             <div className="space-y-3 text-xs sm:text-sm">
-              <div className="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
+              <div className="flex items-start space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80 hover:border-amber-500/30 transition-colors">
                 <MapPin className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <span className="text-slate-300 leading-relaxed">{ADDRESS}</span>
               </div>
 
-              <div className="flex items-center space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
+              <div className="flex items-center space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80 hover:border-amber-500/30 transition-colors">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                 <div>
                   <span className="text-[11px] text-slate-500 block font-bold uppercase">Direct Hotline (24/7):</span>
@@ -147,7 +153,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
+              <div className="flex items-center space-x-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80 hover:border-amber-500/30 transition-colors">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
                 <div className="truncate">
                   <span className="text-[11px] text-slate-500 block font-bold uppercase">Email Support:</span>
@@ -157,9 +163,9 @@ export default function Footer() {
                 </div>
               </div>
             </div>
-          </div>
+          </StaggerItem>
 
-        </div>
+        </StaggerContainer>
 
         {/* Bottom copyright & scroll-to-top */}
         <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
@@ -175,13 +181,15 @@ export default function Footer() {
               XML Sitemap
             </a>
           </div>
-          <button
+          <motion.button
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.94 }}
             onClick={scrollToTop}
             className="flex items-center space-x-1.5 text-slate-400 hover:text-amber-400 transition-colors font-semibold cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          </motion.button>
         </div>
       </div>
     </footer>

@@ -1,9 +1,11 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { 
   ShieldCheck, BadgeIndianRupee, Clock, UserCheck, 
   Headset, Sparkles, PhoneCall, CheckCircle2
 } from 'lucide-react';
 import { WHY_CHOOSE_US, PHONE_NUMBER, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 const iconMap = {
   ShieldCheck: ShieldCheck,
@@ -34,7 +36,7 @@ export default function WhyChooseUs({ lang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
             <span>{lang === 'ta' ? 'எங்கள் சிறப்பம்சங்கள்' : 'Why Tours and Travels in Madurai'}</span>
@@ -48,37 +50,44 @@ export default function WhyChooseUs({ lang }) {
               ? 'மதுரையில் நேர்மையான சேவை, சுத்தமான கார்கள் மற்றும் சிறந்த வாடிக்கையாளர் திருப்தி.'
               : 'Dedicated to providing safe, comfortable, and affordable cab rides across South India with zero surge pricing.'}
           </p>
-        </div>
+        </MotionReveal>
 
         {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {WHY_CHOOSE_US.map((item, idx) => {
             const IconComponent = iconMap[item.icon] || ShieldCheck;
             const theme = COLOR_THEMES[idx % COLOR_THEMES.length];
 
             return (
-              <div
-                key={idx}
-                className={`bg-white/95 backdrop-blur-sm p-8 rounded-3xl border-2 ${theme.border} hover:border-amber-400 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl group shadow-md flex flex-col justify-between`}
-              >
-                <div>
-                  <div className={`w-14 h-14 rounded-2xl ${theme.iconBg} flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                    <IconComponent className="w-7 h-7" />
+              <StaggerItem key={idx}>
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                  className={`h-full bg-white/95 backdrop-blur-sm p-8 rounded-3xl border-2 ${theme.border} hover:border-amber-400 transition-shadow duration-300 hover:shadow-2xl group shadow-md flex flex-col justify-between`}
+                >
+                  <div>
+                    <motion.div
+                      whileHover={{ rotate: 8, scale: 1.12 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                      className={`w-14 h-14 rounded-2xl ${theme.iconBg} flex items-center justify-center mb-6 shadow-md`}
+                    >
+                      <IconComponent className="w-7 h-7" />
+                    </motion.div>
+                    <h3 className="text-xl font-black text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
+                </motion.div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         {/* 3 Step Process with South India background clearly visible */}
-        <div className="mt-20 relative overflow-hidden border-2 border-amber-400 rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <MotionReveal className="mt-20 relative overflow-hidden border-2 border-amber-400 rounded-3xl p-8 sm:p-12 shadow-2xl">
           <div 
             className="absolute inset-0 bg-cover bg-center opacity-85 filter brightness-105"
             style={{ backgroundImage: `url('/assets/cinematic_south_india--hgjZYWV.png')` }}
@@ -95,52 +104,60 @@ export default function WhyChooseUs({ lang }) {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
               {/* Step 1 */}
-              <div className="text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900 transform hover:-translate-y-1 transition-transform">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-md">
-                  1
-                </div>
-                <h4 className="text-lg font-black text-slate-900">Choose Your Taxi</h4>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Select from Swift Dzire Sedan, Ertiga SUV, Innova Crysta, or Tempo Traveller based on your group size.
-                </p>
-              </div>
+              <StaggerItem>
+                <motion.div whileHover={{ y: -6 }} className="h-full text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-md">
+                    1
+                  </div>
+                  <h4 className="text-lg font-black text-slate-900">Choose Your Taxi</h4>
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                    Select from Swift Dzire Sedan, Ertiga SUV, Innova Crysta, or Tempo Traveller based on your group size.
+                  </p>
+                </motion.div>
+              </StaggerItem>
 
               {/* Step 2 */}
-              <div className="text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900 transform hover:-translate-y-1 transition-transform">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-md">
-                  2
-                </div>
-                <h4 className="text-lg font-black text-slate-900">Share Date & Route</h4>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Enter your pickup spot in Madurai and your destination or tour package via form or instant WhatsApp.
-                </p>
-              </div>
+              <StaggerItem>
+                <motion.div whileHover={{ y: -6 }} className="h-full text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-md">
+                    2
+                  </div>
+                  <h4 className="text-lg font-black text-slate-900">Share Date & Route</h4>
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                    Enter your pickup spot in Madurai and your destination or tour package via form or instant WhatsApp.
+                  </p>
+                </motion.div>
+              </StaggerItem>
 
               {/* Step 3 */}
-              <div className="text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900 transform hover:-translate-y-1 transition-transform">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-white font-black text-2xl flex items-center justify-center shadow-md">
-                  3
-                </div>
-                <h4 className="text-lg font-black text-slate-900">Enjoy Doorstep Pickup</h4>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Our professional driver arrives on time in a sanitized AC cab. Enjoy your comfortable journey!
-                </p>
-              </div>
-            </div>
+              <StaggerItem>
+                <motion.div whileHover={{ y: -6 }} className="h-full text-center relative space-y-3 bg-white/95 backdrop-blur-md p-7 rounded-2xl border border-white shadow-xl text-slate-900">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-white font-black text-2xl flex items-center justify-center shadow-md">
+                    3
+                  </div>
+                  <h4 className="text-lg font-black text-slate-900">Enjoy Doorstep Pickup</h4>
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                    Our professional driver arrives on time in a sanitized AC cab. Enjoy your comfortable journey!
+                  </p>
+                </motion.div>
+              </StaggerItem>
+            </StaggerContainer>
 
             <div className="mt-12 text-center">
-              <a
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 href={`tel:${PHONE_NUMBER_RAW}`}
-                className="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 text-base"
+                className="btn-shine inline-flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-8 py-4 rounded-2xl shadow-xl text-base"
               >
                 <PhoneCall className="w-5 h-5 fill-slate-950" />
                 <span>Call Us Now: {PHONE_NUMBER}</span>
-              </a>
+              </motion.a>
             </div>
           </div>
-        </div>
+        </MotionReveal>
 
       </div>
     </section>

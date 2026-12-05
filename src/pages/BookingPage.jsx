@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import PageBanner from '../components/PageBanner';
 import CustomDropdown from '../components/CustomDropdown';
+import { MotionReveal } from '../components/MotionPrimitives';
 import {
   Car, Calendar, Clock, MapPin, Navigation, User, Phone,
   MessageCircle, CheckCircle2, ShieldCheck, Sparkles, AlertCircle, 
@@ -81,7 +83,7 @@ Please confirm cab availability & dispatch driver details. Thank you!`;
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
 
         {/* Main Clean Booking Card */}
-        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden backdrop-blur-md">
+        <MotionReveal className="bg-white rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden backdrop-blur-md">
 
           {/* Top Decorative Amber Ribbon */}
           <div className="h-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 w-full" />
@@ -498,7 +500,7 @@ Please confirm cab availability & dispatch driver details. Thank you!`;
 
           </form>
 
-        </div>
+        </MotionReveal>
 
         {/* 3 Trust Cards Below Booking Engine */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10">
@@ -534,43 +536,65 @@ Please confirm cab availability & dispatch driver details. Thank you!`;
         </div>
 
         {/* Confirmation Modal */}
-        {bookingConfirmed && (
-          <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-            <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border-2 border-emerald-400 text-center space-y-5">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
-                <CheckCircle2 className="w-10 h-10" />
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                  Booking Request Submitted
-                </span>
-                <h3 className="text-2xl font-black text-slate-900">
-                  Booking ID: #{bookingRef}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Thank you, <strong>{passengerName}</strong>! Your cab booking request for <strong>{currentVehicle.name}</strong> has been forwarded to our Madurai dispatcher via WhatsApp.
-                </p>
-              </div>
-
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-left space-y-1.5 font-medium text-slate-700">
-                <div>📍 <strong>Route:</strong> {fromCity} ➔ {tripType === 'local' ? 'Local Sightseeing' : toCity}</div>
-                <div>📅 <strong>Date & Time:</strong> {pickupDate} at {pickupTime}</div>
-                <div>🚗 <strong>Vehicle Choice:</strong> {currentVehicle.name} ({currentVehicle.price})</div>
-                <div>📞 <strong>Support Desk:</strong> {PHONE_NUMBER}</div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => setBookingConfirmed(false)}
-                  className="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-3.5 rounded-xl transition-all shadow cursor-pointer"
+        <AnimatePresence>
+          {bookingConfirmed && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setBookingConfirmed(false)}
+              className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border-2 border-emerald-400 text-center space-y-5"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.15, type: 'spring', stiffness: 360, damping: 18 }}
+                  className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center"
                 >
-                  Close & Continue Browsing
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+                  <CheckCircle2 className="w-10 h-10" />
+                </motion.div>
+
+                <div className="space-y-2">
+                  <span className="text-xs font-black uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    Booking Request Submitted
+                  </span>
+                  <h3 className="text-2xl font-black text-slate-900">
+                    Booking ID: #{bookingRef}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Thank you, <strong>{passengerName}</strong>! Your cab booking request for <strong>{currentVehicle.name}</strong> has been forwarded to our Madurai dispatcher via WhatsApp.
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-left space-y-1.5 font-medium text-slate-700">
+                  <div>📍 <strong>Route:</strong> {fromCity} ➔ {tripType === 'local' ? 'Local Sightseeing' : toCity}</div>
+                  <div>📅 <strong>Date & Time:</strong> {pickupDate} at {pickupTime}</div>
+                  <div>🚗 <strong>Vehicle Choice:</strong> {currentVehicle.name} ({currentVehicle.price})</div>
+                  <div>📞 <strong>Support Desk:</strong> {PHONE_NUMBER}</div>
+                </div>
+
+                <div className="pt-2">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => setBookingConfirmed(false)}
+                    className="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-3.5 rounded-xl transition-all shadow cursor-pointer"
+                  >
+                    Close & Continue Browsing
+                  </motion.button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
       </div>
 

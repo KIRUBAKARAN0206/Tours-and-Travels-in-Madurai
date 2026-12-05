@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MapPin, Calendar, Clock, Car, Phone, MessageCircle, 
   CheckCircle2, Sparkles, Navigation, ChevronLeft, ChevronRight,
@@ -7,6 +8,7 @@ import {
 } from 'lucide-react';
 import { LOCATIONS, VEHICLES, PHONE_NUMBER, PHONE_NUMBER_RAW } from '../data/taxiData';
 import CustomDropdown from './CustomDropdown';
+import { AnimatedCounter } from './MotionPrimitives';
 
 const UNIQUE_HERO_SLIDES = [
   {
@@ -86,20 +88,29 @@ Please confirm cab availability and total estimated fare. Thank you!`;
   return (
     <section id="home" className="relative min-h-[90vh] flex items-center py-12 lg:py-20 overflow-hidden">
       
-      {/* Background Slides with crystal-clear visibility and subtle zoom */}
+      {/* Background Slides with crystal-clear visibility and Ken Burns motion */}
       {UNIQUE_HERO_SLIDES.map((slide, idx) => (
-        <div
+        <motion.div
           key={idx}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === currentSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          initial={false}
+          animate={{
+            opacity: idx === currentSlide ? 1 : 0,
+            scale: idx === currentSlide ? 1.03 : 1.08,
+          }}
+          transition={{
+            opacity: { duration: 0.9, ease: 'easeInOut' },
+            scale: { duration: 7, ease: 'easeOut' },
+          }}
+          className={`absolute inset-0 ${
+            idx === currentSlide ? 'pointer-events-auto' : 'pointer-events-none'
           }`}
         >
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover object-center md:object-[center_30%] filter brightness-105 contrast-105 transform scale-100 transition-transform duration-[10000ms] hover:scale-105"
+            className="w-full h-full object-cover object-center md:object-[center_30%] filter brightness-105 contrast-105"
           />
-        </div>
+        </motion.div>
       ))}
 
       {/* Gentle transparent gradient so image is 100% colorful, bright and clearly visible */}
@@ -142,79 +153,120 @@ Please confirm cab availability and total estimated fare. Thank you!`;
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column - Crisp Translucent Card */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-6 text-center lg:text-left"
+          >
             <div className="bg-slate-950/50 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/20 shadow-2xl space-y-5">
               
-              {/* Animated Floating Pill */}
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs sm:text-sm font-black tracking-wide shadow-md">
-                <Sparkles className="w-4 h-4 fill-slate-950" />
-                <span>{UNIQUE_HERO_SLIDES[currentSlide].tag}</span>
-              </div>
+              {/* Animated Slide Content */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentSlide}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-4"
+                >
+                  {/* Animated Floating Pill */}
+                  <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs sm:text-sm font-black tracking-wide shadow-md">
+                    <Sparkles className="w-4 h-4 fill-slate-950 animate-pulse" />
+                    <span>{UNIQUE_HERO_SLIDES[currentSlide].tag}</span>
+                  </div>
 
-              {/* Main Heading */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.2] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                {lang === 'ta' ? (
-                  <>
-                    நேர்மையான சேவை & <br />
-                    <span className="text-amber-400">
-                      டூர்ஸ் அண்ட் டிராவல்ஸ் இன் மதுரை
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Premium Tourist Cabs & <br />
-                    <span className="text-amber-400">
-                      {UNIQUE_HERO_SLIDES[currentSlide].title}
-                    </span>
-                  </>
-                )}
-              </h1>
+                  {/* Main Heading */}
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.2] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                    {lang === 'ta' ? (
+                      <>
+                        நேர்மையான சேவை & <br />
+                        <span className="text-amber-400">
+                          டூர்ஸ் அண்ட் டிராவல்ஸ் இன் மதுரை
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        Premium Tourist Cabs & <br />
+                        <span className="text-amber-400">
+                          {UNIQUE_HERO_SLIDES[currentSlide].title}
+                        </span>
+                      </>
+                    )}
+                  </h1>
 
-              {/* Subtitle */}
-              <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]">
-                {lang === 'ta'
-                  ? 'மதுரை, ராமேஸ்வரம், கொடைக்கானல், கன்னியாகுமரி அவுட்ஸ்டேஷன் பயணங்களுக்கு தூய்மையான கார்கள், நம்பகமான கட்டணம்.'
-                  : UNIQUE_HERO_SLIDES[currentSlide].desc}
-              </p>
+                  {/* Subtitle */}
+                  <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed drop-shadow-[0_1px_5px_rgba(0,0,0,0.9)]">
+                    {lang === 'ta'
+                      ? 'மதுரை, ராமேஸ்வரம், கொடைக்கானல், கன்னியாகுமரி அவுட்ஸ்டேஷன் பயணங்களுக்கு தூய்மையான கார்கள், நம்பகமான கட்டணம்.'
+                      : UNIQUE_HERO_SLIDES[currentSlide].desc}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
               {/* Stats Counters */}
               <div className="grid grid-cols-3 gap-2.5 pt-2 text-center">
-                <div className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl">
-                  <span className="block text-xl sm:text-2xl font-black text-amber-400">15,000+</span>
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl transition-colors hover:bg-white/20"
+                >
+                  <span className="block text-xl sm:text-2xl font-black text-amber-400">
+                    <AnimatedCounter value={15000} suffix="+" />
+                  </span>
                   <span className="text-[11px] sm:text-xs font-bold text-slate-200">Trips Completed</span>
-                </div>
-                <div className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl">
-                  <span className="block text-xl sm:text-2xl font-black text-amber-400">4.9 ★</span>
+                </motion.div>
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl transition-colors hover:bg-white/20"
+                >
+                  <span className="block text-xl sm:text-2xl font-black text-amber-400">
+                    <AnimatedCounter value={4.9} decimals={1} suffix=" ★" />
+                  </span>
                   <span className="text-[11px] sm:text-xs font-bold text-slate-200">Customer Rating</span>
-                </div>
-                <div className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl">
-                  <span className="block text-xl sm:text-2xl font-black text-amber-400">100%</span>
+                </motion.div>
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  className="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl transition-colors hover:bg-white/20"
+                >
+                  <span className="block text-xl sm:text-2xl font-black text-amber-400">
+                    <AnimatedCounter value={100} suffix="%" />
+                  </span>
                   <span className="text-[11px] sm:text-xs font-bold text-slate-200">Punctual Pickup</span>
-                </div>
+                </motion.div>
               </div>
 
               {/* CTA Action Buttons */}
               <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   href={`tel:${PHONE_NUMBER_RAW}`}
-                  className="flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-lg active:scale-95 transition-all text-sm sm:text-base"
+                  className="btn-shine flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-lg text-sm sm:text-base"
                 >
                   <Phone className="w-4 h-4 fill-slate-950" />
                   <span>{lang === 'ta' ? 'இப்போதே அழைக்க' : 'Call: ' + PHONE_NUMBER}</span>
-                </a>
-                <Link
-                  to="/packages"
-                  className="flex items-center space-x-2 bg-white/95 hover:bg-white text-slate-950 font-black px-6 py-3.5 rounded-xl border border-white shadow-lg active:scale-95 transition-all text-sm sm:text-base"
-                >
-                  <span>{lang === 'ta' ? 'டூர் பேக்கேஜ் காண்க' : 'View Tour Packages'}</span>
-                </Link>
+                </motion.a>
+                <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                  <Link
+                    to="/packages"
+                    className="flex items-center space-x-2 bg-white/95 hover:bg-white text-slate-950 font-black px-6 py-3.5 rounded-xl border border-white shadow-lg text-sm sm:text-base"
+                  >
+                    <span>{lang === 'ta' ? 'டூர் பேக்கேஜ் காண்க' : 'View Tour Packages'}</span>
+                  </Link>
+                </motion.div>
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Clean White Booking Card */}
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, x: 28, y: 12 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
             <div className="bg-white/95 backdrop-blur-xl border border-white rounded-3xl p-6 sm:p-7 shadow-2xl text-slate-900">
               
               {/* Card Header */}
@@ -228,46 +280,40 @@ Please confirm cab availability and total estimated fare. Thank you!`;
                     {lang === 'ta' ? 'WhatsApp மூலம் 1-கிளிக் உறுதிப்படுத்தல்' : 'Instant confirmation via WhatsApp'}
                   </p>
                 </div>
-                <span className="px-2.5 py-1 text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full">
+                <motion.span
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="px-2.5 py-1 text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full"
+                >
                   ⚡ 5 Min Dispatch
-                </span>
+                </motion.span>
               </div>
 
-              {/* Trip Type Tabs */}
+              {/* Trip Type Tabs with sliding pill */}
               <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl my-4 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => setTripType('outstation')}
-                  className={`py-2 px-1 rounded-lg transition-all text-center ${
-                    tripType === 'outstation'
-                      ? 'bg-amber-400 text-slate-950 font-black shadow'
-                      : 'text-slate-600 hover:text-slate-950'
-                  }`}
-                >
-                  {lang === 'ta' ? 'அவுட்ஸ்டேஷன்' : 'Outstation'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTripType('local')}
-                  className={`py-2 px-1 rounded-lg transition-all text-center ${
-                    tripType === 'local'
-                      ? 'bg-amber-400 text-slate-950 font-black shadow'
-                      : 'text-slate-600 hover:text-slate-950'
-                  }`}
-                >
-                  {lang === 'ta' ? 'உள்ளூர் வாடகை' : 'Local Rent'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTripType('airport')}
-                  className={`py-2 px-1 rounded-lg transition-all text-center ${
-                    tripType === 'airport'
-                      ? 'bg-amber-400 text-slate-950 font-black shadow'
-                      : 'text-slate-600 hover:text-slate-950'
-                  }`}
-                >
-                  {lang === 'ta' ? 'ஏர்போர்ட் டிராப்' : 'Airport Drop'}
-                </button>
+                {[
+                  { id: 'outstation', label: lang === 'ta' ? 'அவுட்ஸ்டேஷன்' : 'Outstation' },
+                  { id: 'local', label: lang === 'ta' ? 'உள்ளூர் வாடகை' : 'Local Rent' },
+                  { id: 'airport', label: lang === 'ta' ? 'ஏர்போர்ட் டிராப்' : 'Airport Drop' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setTripType(tab.id)}
+                    className={`relative py-2 px-1 rounded-lg transition-colors text-center cursor-pointer ${
+                      tripType === tab.id ? 'text-slate-950 font-black' : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {tripType === tab.id && (
+                      <motion.span
+                        layoutId="hero-trip-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                        className="absolute inset-0 bg-amber-400 rounded-lg shadow"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                ))}
               </div>
 
               {/* Booking Form */}
@@ -377,13 +423,15 @@ Please confirm cab availability and total estimated fare. Thank you!`;
                 </div>
 
                 {/* Submit to WhatsApp */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
                   type="submit"
-                  className="w-full mt-2 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 active:scale-95 transition-all flex items-center justify-center space-x-2 text-sm sm:text-base"
+                  className="btn-shine w-full mt-2 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 flex items-center justify-center space-x-2 text-sm sm:text-base cursor-pointer"
                 >
                   <MessageCircle className="w-5 h-5 fill-white text-emerald-600" />
                   <span>{lang === 'ta' ? 'WhatsApp மூலம் புக் செய்க' : 'Book Instantly via WhatsApp'}</span>
-                </button>
+                </motion.button>
 
                 {/* Direct Call Quick Link */}
                 <p className="text-center text-xs text-slate-600 pt-1 font-medium">
@@ -395,7 +443,7 @@ Please confirm cab availability and total estimated fare. Thank you!`;
 
               </form>
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>

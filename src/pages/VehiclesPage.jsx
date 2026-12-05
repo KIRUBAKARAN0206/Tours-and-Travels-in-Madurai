@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import PageBanner from '../components/PageBanner';
 import Fleet from '../components/Fleet';
 import { OUTSTATION_PACKAGES, PHONE_NUMBER, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 import { 
   Sparkles, MessageCircle, Phone, CheckCircle2, ShieldCheck, 
   Car, Users, Wind, MapPin, AlertCircle, Info, CalendarCheck
@@ -28,7 +30,7 @@ export default function VehiclesPage({ lang }) {
       <section className="pt-16 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <CalendarCheck className="w-4 h-4 fill-slate-950" />
             <span>4-Day & 5-Day Tour Package Tariffs</span>
@@ -40,17 +42,19 @@ export default function VehiclesPage({ lang }) {
           <p className="text-slate-600 text-sm sm:text-base font-medium">
             Best choice for customized temple pilgrimages (Rameswaram, Kanyakumari, Thiruchendur) and misty hill station tours (Kodaikanal, Munnar, Ooty).
           </p>
-        </div>
+        </MotionReveal>
 
         {/* 5 Outstation Vehicle Package Cards Grid */}
-        <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerContainer className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {OUTSTATION_PACKAGES.map((item, idx) => (
-            <div
-              key={item.id}
-              className={`bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border-2 transition-all duration-500 hover:shadow-2xl transform hover:-translate-y-2 flex flex-col justify-between ${
-                idx === 1 || idx === 2 ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-200 hover:border-amber-400'
-              }`}
-            >
+            <StaggerItem key={item.id}>
+              <motion.div
+                whileHover={{ y: -8 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                className={`h-full bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border-2 transition-shadow duration-300 hover:shadow-2xl flex flex-col justify-between ${
+                  idx === 1 || idx === 2 ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-200 hover:border-amber-400'
+                }`}
+              >
               <div>
                 
                 {/* Vehicle Cutout Image Header */}
@@ -146,30 +150,35 @@ export default function VehiclesPage({ lang }) {
               {/* Two High-Converting Action Buttons: Direct Call & WhatsApp */}
               <div className="p-6 pt-0 space-y-2.5">
                 {/* 1. Direct Phone Call Button - Maximum Organic Calls */}
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
                   href={`tel:${PHONE_NUMBER_RAW}`}
-                  className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-xl shadow-md transition-all duration-300 text-sm active:scale-95"
+                  className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black py-3.5 rounded-xl shadow-md text-sm"
                 >
                   <Phone className="w-4 h-4 fill-slate-950" />
                   <span>Call to Book: {PHONE_NUMBER}</span>
-                </a>
+                </motion.a>
 
                 {/* 2. WhatsApp Booking Button */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => handleQuickBook(item.name, item.perDay, item.runningKm)}
-                  className="w-full flex items-center justify-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition-all duration-300 text-xs shadow-sm active:scale-95 cursor-pointer"
+                  className="w-full flex items-center justify-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition-colors text-xs shadow-sm cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 fill-emerald-400" />
                   <span>Enquire on WhatsApp</span>
-                </button>
+                </motion.button>
               </div>
 
-            </div>
+            </motion.div>
+          </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* Highlighted Terms Summary Banner */}
-        <div className="mt-12 bg-white rounded-2xl border-2 border-amber-300 p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+        <MotionReveal className="mt-12 bg-white rounded-2xl border-2 border-amber-300 p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black uppercase">
               <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
@@ -201,7 +210,7 @@ export default function VehiclesPage({ lang }) {
               <span>WhatsApp Us</span>
             </a>
           </div>
-        </div>
+        </MotionReveal>
 
       </section>
 

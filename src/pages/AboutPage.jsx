@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import PageBanner from '../components/PageBanner';
 import { 
   ShieldCheck, Award, Users, Car, Star, Clock, 
@@ -7,13 +8,14 @@ import {
   ArrowRight, HeartHandshake, Compass
 } from 'lucide-react';
 import { PHONE_NUMBER, PHONE_NUMBER_RAW, ADDRESS, EMAIL_ADDRESS } from '../data/taxiData';
+import { MotionReveal, StaggerContainer, StaggerItem, AnimatedCounter } from '../components/MotionPrimitives';
 
 export default function AboutPage() {
   const stats = [
-    { value: '15,000+', label: 'Happy Journeys', icon: Users, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200' },
-    { value: '50+', label: 'Well-Maintained Cabs', icon: Car, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' },
-    { value: '4.9 / 5', label: 'Customer Rating', icon: Star, color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200' },
-    { value: '10+ Years', label: 'Serving South India', icon: Clock, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' },
+    { num: 15000, suffix: '+', decimals: 0, label: 'Happy Journeys', icon: Users, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200' },
+    { num: 50, suffix: '+', decimals: 0, label: 'Well-Maintained Cabs', icon: Car, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' },
+    { num: 4.9, suffix: ' / 5', decimals: 1, label: 'Customer Rating', icon: Star, color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200' },
+    { num: 10, suffix: '+ Years', decimals: 0, label: 'Serving South India', icon: Clock, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' },
   ];
 
   const coreValues = [
@@ -65,7 +67,7 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-6">
+          <MotionReveal direction="right" className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Who We Are</span>
@@ -98,36 +100,38 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Right Highlights & Stats Grid */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          <StaggerContainer className="lg:col-span-5 grid grid-cols-2 gap-4">
             {stats.map((s, idx) => {
               const IconComp = s.icon;
               return (
-                <div 
-                  key={idx} 
-                  className={`bg-white p-6 rounded-2xl border ${s.border} shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-center`}
-                >
-                  <div className={`w-12 h-12 rounded-xl ${s.bg} flex items-center justify-center mb-3`}>
-                    <IconComp className={`w-6 h-6 ${s.color}`} />
-                  </div>
-                  <span className={`text-2xl sm:text-3xl font-black ${s.color} block`}>
-                    {s.value}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-600 mt-1 block">
-                    {s.label}
-                  </span>
-                </div>
+                <StaggerItem key={idx}>
+                  <motion.div
+                    whileHover={{ y: -5, scale: 1.02 }}
+                    className={`h-full bg-white p-6 rounded-2xl border ${s.border} shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center justify-center`}
+                  >
+                    <div className={`w-12 h-12 rounded-xl ${s.bg} flex items-center justify-center mb-3`}>
+                      <IconComp className={`w-6 h-6 ${s.color}`} />
+                    </div>
+                    <span className={`text-2xl sm:text-3xl font-black ${s.color} block`}>
+                      <AnimatedCounter value={s.num} decimals={s.decimals} suffix={s.suffix} />
+                    </span>
+                    <span className="text-xs font-semibold text-slate-600 mt-1 block">
+                      {s.label}
+                    </span>
+                  </motion.div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
 
         </section>
 
         {/* 3. Core Service Standards / Pillars */}
         <section className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto">
+          <MotionReveal className="text-center max-w-2xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-slate-200/80 text-slate-800 text-xs font-black uppercase tracking-wider mb-2">
               <Compass className="w-3.5 h-3.5 text-amber-600" />
               <span>Our Core Standards</span>
@@ -138,38 +142,40 @@ export default function AboutPage() {
             <p className="text-slate-600 text-sm mt-1.5">
               Every trip is handled with personalized care, high hygiene standards, and total punctuality.
             </p>
-          </div>
+          </MotionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {coreValues.map((v, i) => {
               const IconComp = v.icon;
               return (
-                <div 
-                  key={i} 
-                  className="bg-white border border-slate-200 hover:border-amber-400 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mb-4">
-                      <IconComp className="w-6 h-6" />
+                <StaggerItem key={i}>
+                  <motion.div
+                    whileHover={{ y: -6 }}
+                    className="h-full bg-white border border-slate-200 hover:border-amber-400 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mb-4">
+                        <IconComp className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded">
+                        {v.badge}
+                      </span>
+                      <h4 className="font-bold text-slate-900 text-base mt-2.5 mb-2">
+                        {v.title}
+                      </h4>
+                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        {v.desc}
+                      </p>
                     </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded">
-                      {v.badge}
-                    </span>
-                    <h4 className="font-bold text-slate-900 text-base mt-2.5 mb-2">
-                      {v.title}
-                    </h4>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                      {v.desc}
-                    </p>
-                  </div>
-                </div>
+                  </motion.div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </section>
 
         {/* 4. Fleet Preview Link Card */}
-        <section className="bg-gradient-to-r from-slate-900 to-slate-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+        <MotionReveal className="bg-gradient-to-r from-slate-900 to-slate-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-black uppercase tracking-wider text-amber-400">
               Complete Fleet Availability
@@ -181,17 +187,19 @@ export default function AboutPage() {
               Choose from Swift Dzire, Toyota Etios, Maruti Ertiga, Toyota Innova, Innova Crysta, and Tempo Travellers starting at ₹13/km.
             </p>
           </div>
-          <Link
-            to="/vehicles"
-            className="shrink-0 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-6 py-3.5 rounded-xl text-sm shadow-lg flex items-center space-x-2 transition-transform active:scale-95"
-          >
-            <span>View Full Tariff Chart</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
+          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+            <Link
+              to="/vehicles"
+              className="btn-shine shrink-0 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black px-6 py-3.5 rounded-xl text-sm shadow-lg flex items-center space-x-2"
+            >
+              <span>View Full Tariff Chart</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </MotionReveal>
 
         {/* 5. Head Office & Direct Contact Card */}
-        <section className="bg-white border-2 border-amber-200/80 rounded-3xl p-8 sm:p-10 shadow-lg">
+        <MotionReveal className="bg-white border-2 border-amber-200/80 rounded-3xl p-8 sm:p-10 shadow-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-8 space-y-3">
@@ -230,7 +238,7 @@ export default function AboutPage() {
             </div>
 
           </div>
-        </section>
+        </MotionReveal>
 
       </div>
 

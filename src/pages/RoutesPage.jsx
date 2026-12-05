@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import PageBanner from '../components/PageBanner';
 import { MessageCircle, Search, Sparkles, Navigation } from 'lucide-react';
 import { POPULAR_ROUTES, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal } from '../components/MotionPrimitives';
 
 export default function RoutesPage({ lang }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -35,7 +37,7 @@ Please confirm cab availability.`;
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         
         {/* Search Bar */}
-        <div className="max-w-xl mx-auto mb-16 text-center">
+        <MotionReveal className="max-w-xl mx-auto mb-16 text-center">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-4 shadow-md">
             <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
             <span>Search Outstation Destinations</span>
@@ -50,10 +52,11 @@ Please confirm cab availability.`;
               className="w-full pl-12 pr-4 py-4 bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 rounded-2xl text-sm font-bold text-slate-900 shadow-sm focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Routes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <AnimatePresence mode="popLayout">
           {filtered.map((route, idx) => {
             const badges = [
               { label: '🔥 Top Seller', color: 'bg-amber-500 text-slate-950' },
@@ -64,9 +67,15 @@ Please confirm cab availability.`;
             const badge = badges[idx % badges.length];
 
             return (
-              <div
+              <motion.div
                 key={route.id}
-                className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-2"
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Photo - Bright & Fully Visible */}
@@ -138,19 +147,22 @@ Please confirm cab availability.`;
                 </div>
 
                 <div className="p-6 pt-0">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     type="button"
                     onClick={() => handleBook(route)}
-                    className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-all duration-300 active:scale-95 text-xs sm:text-sm shadow-md cursor-pointer"
+                    className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-colors duration-300 text-xs sm:text-sm shadow-md cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Book {route.to} on WhatsApp</span>
-                  </button>
+                  </motion.button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+          </AnimatePresence>
+        </motion.div>
 
       </div>
     </div>

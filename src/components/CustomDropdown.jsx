@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Check } from 'lucide-react';
 
 export default function CustomDropdown({
@@ -58,48 +59,54 @@ export default function CustomDropdown({
       </button>
 
       {/* Downward Dropdown Menu */}
-      {isOpen && (
-        <div 
-          className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-100"
-          style={{ scrollbarWidth: 'thin' }}
-          role="listbox"
-        >
-          {options.map((opt, idx) => {
-            const optVal = typeof opt === 'object' ? opt.value : opt;
-            const optLabel = typeof opt === 'object' ? opt.label : opt;
-            const optSub = typeof opt === 'object' ? opt.sublabel : null;
-            const isSelected = optVal === value;
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-100 origin-top"
+            style={{ scrollbarWidth: 'thin' }}
+            role="listbox"
+          >
+            {options.map((opt, idx) => {
+              const optVal = typeof opt === 'object' ? opt.value : opt;
+              const optLabel = typeof opt === 'object' ? opt.label : opt;
+              const optSub = typeof opt === 'object' ? opt.sublabel : null;
+              const isSelected = optVal === value;
 
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => {
-                  onChange(optVal);
-                  setIsOpen(false);
-                }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium transition-colors ${
-                  isSelected 
-                    ? 'bg-amber-500 text-slate-950 font-bold' 
-                    : 'text-slate-700 hover:bg-amber-50 hover:text-amber-950'
-                }`}
-                role="option"
-                aria-selected={isSelected}
-              >
-                <div className="truncate pr-2">
-                  <div className="truncate">{optLabel}</div>
-                  {optSub && (
-                    <div className={`text-[11px] truncate ${isSelected ? 'text-slate-900' : 'text-slate-500'}`}>
-                      {optSub}
-                    </div>
-                  )}
-                </div>
-                {isSelected && <Check className="w-4 h-4 shrink-0 text-slate-950" />}
-              </button>
-            );
-          })}
-        </div>
-      )}
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    onChange(optVal);
+                    setIsOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium transition-colors ${
+                    isSelected 
+                      ? 'bg-amber-500 text-slate-950 font-bold' 
+                      : 'text-slate-700 hover:bg-amber-50 hover:text-amber-950'
+                  }`}
+                  role="option"
+                  aria-selected={isSelected}
+                >
+                  <div className="truncate pr-2">
+                    <div className="truncate">{optLabel}</div>
+                    {optSub && (
+                      <div className={`text-[11px] truncate ${isSelected ? 'text-slate-900' : 'text-slate-500'}`}>
+                        {optSub}
+                      </div>
+                    )}
+                  </div>
+                  {isSelected && <Check className="w-4 h-4 shrink-0 text-slate-950" />}
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

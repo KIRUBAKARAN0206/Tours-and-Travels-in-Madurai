@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Sparkles } from 'lucide-react';
+import { MotionReveal } from './MotionPrimitives';
 
 const GALLERY_IMAGES = [
   {
@@ -63,7 +65,7 @@ export default function Gallery({ lang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Camera className="w-3.5 h-3.5 fill-slate-950" />
             <span>{lang === 'ta' ? 'சுற்றுலா புகைப்படங்கள்' : 'Tour & Destination Gallery'}</span>
@@ -84,43 +86,59 @@ export default function Gallery({ lang }) {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all ${
+                className={`relative px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-colors cursor-pointer ${
                   activeFilter === cat
-                    ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md scale-105'
+                    ? 'text-slate-950'
                     : 'bg-white/80 text-slate-700 border-2 border-slate-200/90 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
-                {cat}
+                {activeFilter === cat && (
+                  <motion.span
+                    layoutId="gallery-cat-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 bg-gradient-to-r from-amber-500 to-yellow-400 rounded-2xl shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
               </button>
             ))}
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filtered.map((item, idx) => (
-            <div
-              key={idx}
-              className="group relative h-64 rounded-3xl overflow-hidden bg-slate-900 border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] transform"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 filter brightness-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity" />
-              
-              <div className="absolute bottom-4 left-4 right-4">
-                <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest bg-slate-950/80 backdrop-blur-sm px-2.5 py-0.5 rounded-md border border-amber-400/30">
-                  {item.category}
-                </span>
-                <h4 className="text-sm font-black text-white mt-1 drop-shadow group-hover:text-amber-300 transition-colors">
-                  {item.title}
-                </h4>
-              </div>
-            </div>
-          ))}
-        </div>
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((item) => (
+              <motion.div
+                key={item.title}
+                layout
+                initial={{ opacity: 0, scale: 0.92, y: 18 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                viewport={{ once: true, amount: 0.1 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-64 rounded-3xl overflow-hidden bg-slate-900 border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-2xl transition-shadow duration-300"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 filter brightness-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-40 group-hover:opacity-65 transition-opacity" />
+                
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest bg-slate-950/80 backdrop-blur-sm px-2.5 py-0.5 rounded-md border border-amber-400/30">
+                    {item.category}
+                  </span>
+                  <h4 className="text-sm font-black text-white mt-1 drop-shadow group-hover:text-amber-300 transition-colors">
+                    {item.title}
+                  </h4>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
       </div>
     </section>

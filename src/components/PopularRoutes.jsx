@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Navigation, MapPin, Sparkles, Clock, Car, Filter } from 'lucide-react';
 import { POPULAR_ROUTES, PHONE_NUMBER_RAW } from '../data/taxiData';
+import { MotionReveal } from './MotionPrimitives';
 
 export default function PopularRoutes({ lang }) {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -33,7 +35,7 @@ Please share cab availability and driver details.`;
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Navigation className="w-3.5 h-3.5 fill-slate-950" />
             <span>{lang === 'ta' ? 'அதிகம் விரும்பப்படும் வழிகள்' : 'Popular Outstation Routes'}</span>
@@ -48,33 +50,35 @@ Please share cab availability and driver details.`;
               : 'Direct one-way drops and flexible round-trip packages with experienced highway chauffeurs.'}
           </p>
 
-          {/* Quick Filter Buttons */}
+          {/* Quick Filter Buttons with animated pill */}
           <div className="mt-8 inline-flex p-1.5 bg-white/90 backdrop-blur-md border-2 border-slate-200 rounded-2xl shadow-md">
-            <button
-              onClick={() => setActiveFilter('all')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all ${
-                activeFilter === 'all'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md scale-105'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              All Outstation Routes ({POPULAR_ROUTES.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('popular')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all ${
-                activeFilter === 'popular'
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md scale-105'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              🔥 Most Frequent Routes
-            </button>
+            {[
+              { id: 'all', label: `All Outstation Routes (${POPULAR_ROUTES.length})` },
+              { id: 'popular', label: '🔥 Most Frequent Routes' },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                onClick={() => setActiveFilter(btn.id)}
+                className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-colors cursor-pointer ${
+                  activeFilter === btn.id ? 'text-slate-950' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {activeFilter === btn.id && (
+                  <motion.span
+                    layoutId="routes-filter-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 bg-gradient-to-r from-amber-500 to-yellow-400 rounded-xl shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{btn.label}</span>
+              </button>
+            ))}
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Routes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <AnimatePresence mode="popLayout">
           {filteredRoutes.map((item, idx) => {
             const badges = [
               { label: '🔥 Top Seller', color: 'bg-amber-500 text-slate-950' },
@@ -85,9 +89,16 @@ Please share cab availability and driver details.`;
             const badge = badges[idx % badges.length];
 
             return (
-              <div
+              <motion.div
                 key={item.id}
-                className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-2xl flex flex-col justify-between transform hover:-translate-y-2 shadow-md"
+                layout
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                viewport={{ once: true, amount: 0.08 }}
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="group bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 hover:border-amber-400 rounded-3xl overflow-hidden transition-shadow duration-300 hover:shadow-2xl flex flex-col justify-between shadow-md"
               >
                 <div>
                   {/* Route Photo - Bright & Clearly Visible */}
@@ -162,19 +173,22 @@ Please share cab availability and driver details.`;
 
                 {/* Action Button */}
                 <div className="p-6 pt-0">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     type="button"
                     onClick={() => handleBookRoute(item)}
-                    className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-all duration-300 active:scale-95 text-xs sm:text-sm shadow-md cursor-pointer"
+                    className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 text-white font-black py-3.5 rounded-xl transition-colors duration-300 text-xs sm:text-sm shadow-md cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Book {item.to} Cab on WhatsApp</span>
-                  </button>
+                  </motion.button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+          </AnimatePresence>
+        </motion.div>
 
       </div>
     </section>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Phone, MessageCircle, Mail, MapPin, Send, Clock, Sparkles } from 'lucide-react';
 import { PHONE_NUMBER, PHONE_NUMBER_RAW, EMAIL_ADDRESS, ADDRESS } from '../data/taxiData';
+import { MotionReveal } from './MotionPrimitives';
 
 export default function ContactSection({ lang }) {
   const [formData, setFormData] = useState({
@@ -35,7 +37,7 @@ Please get back to me with quotation.`;
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-3 shadow-md">
             <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
             <span>{lang === 'ta' ? 'எங்களை தொடர்பு கொள்ள' : 'Contact & Booking Desk'}</span>
@@ -49,17 +51,18 @@ Please get back to me with quotation.`;
               ? '24 மணி நேரமும் உடனடி டாக்ஸி தேவைக்கும், கட்டண விவரங்களை அறியவும் அழையுங்கள்.'
               : 'Call or WhatsApp us 24/7 for instant trip quotes, custom itineraries, and confirmed cab reservations.'}
           </p>
-        </div>
+        </MotionReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 space-y-6">
+          <MotionReveal direction="right" className="lg:col-span-5 space-y-6">
             
             {/* Phone Card (Amber) */}
-            <a
+            <motion.a
+              whileHover={{ y: -4, scale: 1.01 }}
               href={`tel:${PHONE_NUMBER_RAW}`}
-              className="flex items-start space-x-4 bg-white/95 backdrop-blur-sm border-2 border-amber-300 hover:border-amber-400 p-6 rounded-3xl transition-all duration-300 group hover:shadow-2xl transform hover:-translate-y-1 shadow-md"
+              className="flex items-start space-x-4 bg-white/95 backdrop-blur-sm border-2 border-amber-300 hover:border-amber-400 p-6 rounded-3xl transition-shadow duration-300 group hover:shadow-2xl shadow-md"
             >
               <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center shrink-0 shadow-md">
                 <Phone className="w-6 h-6 text-slate-950 fill-slate-950" />
@@ -71,14 +74,15 @@ Please get back to me with quotation.`;
                 </span>
                 <span className="text-xs text-emerald-600 font-black">✓ Instant Call Response</span>
               </div>
-            </a>
+            </motion.a>
 
             {/* WhatsApp Card (Emerald) */}
-            <a
+            <motion.a
+              whileHover={{ y: -4, scale: 1.01 }}
               href={`https://wa.me/${PHONE_NUMBER_RAW}?text=Hi%20Tours%20and%20Travels%20in%20Madurai,%20I%20need%20cab%20details`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start space-x-4 bg-white/95 backdrop-blur-sm border-2 border-emerald-300 hover:border-emerald-400 p-6 rounded-3xl transition-all duration-300 group hover:shadow-2xl transform hover:-translate-y-1 shadow-md"
+              className="flex items-start space-x-4 bg-white/95 backdrop-blur-sm border-2 border-emerald-300 hover:border-emerald-400 p-6 rounded-3xl transition-shadow duration-300 group hover:shadow-2xl shadow-md"
             >
               <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shrink-0 shadow-md">
                 <MessageCircle className="w-6 h-6 text-white fill-white" />
@@ -90,7 +94,7 @@ Please get back to me with quotation.`;
                 </span>
                 <span className="text-xs text-slate-600 font-semibold">Send route & get quick fare quotes</span>
               </div>
-            </a>
+            </motion.a>
 
             {/* Email & Office Card */}
             <div className="bg-white/95 backdrop-blur-sm border-2 border-slate-200/90 p-6 rounded-3xl space-y-5 shadow-md">
@@ -129,10 +133,10 @@ Please get back to me with quotation.`;
               </div>
             </div>
 
-          </div>
+          </MotionReveal>
 
           {/* Right Column: Direct Booking Form */}
-          <div className="lg:col-span-7">
+          <MotionReveal direction="left" delay={0.1} className="lg:col-span-7">
             <div className="bg-white/95 backdrop-blur-md border-2 border-amber-300 rounded-3xl p-8 sm:p-10 shadow-2xl">
               <h3 className="text-2xl font-black text-slate-900 mb-2">Send an Instant Trip Enquiry</h3>
               <p className="text-xs sm:text-sm text-slate-600 font-medium mb-6">
@@ -188,16 +192,18 @@ Please get back to me with quotation.`;
                   />
                 </div>
 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.015 }}
+                  whileTap={{ scale: 0.97 }}
                   type="submit"
-                  className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black py-4 rounded-xl shadow-xl transition-all duration-300 transform hover:scale-[1.01] active:scale-95 text-base cursor-pointer"
+                  className="btn-shine w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black py-4 rounded-xl shadow-xl text-base cursor-pointer"
                 >
                   <Send className="w-5 h-5 fill-slate-950" />
                   <span>Send Enquiry via WhatsApp</span>
-                </button>
+                </motion.button>
               </form>
             </div>
-          </div>
+          </MotionReveal>
 
         </div>
 

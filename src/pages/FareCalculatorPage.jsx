@@ -2,6 +2,7 @@ import React from 'react';
 import PageBanner from '../components/PageBanner';
 import FareCalculator from '../components/FareCalculator';
 import { FAQS } from '../data/taxiData';
+import { MotionReveal } from '../components/MotionPrimitives';
 
 const PRASANNA_DISTANCE_CHART = [
   { dest: 'Chennai', km: '493 km', time: '7 hr 30 min', dzire: '₹6,782', ertiga: '₹8,874', innova: '₹10,353', tempo: '₹12,800' },
@@ -29,7 +30,7 @@ export default function FareCalculatorPage({ lang }) {
       <FareCalculator lang={lang} />
 
       {/* Comprehensive Fare Chart Table */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <MotionReveal className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-black uppercase tracking-widest text-amber-600 bg-amber-100 px-3.5 py-1 rounded-full border border-amber-300">
             Quick Reference Table
@@ -77,7 +78,7 @@ export default function FareCalculatorPage({ lang }) {
             *Tolls and parking extra as per actual highway receipts. Round-trip discount packages available upon request.
           </div>
         </div>
-      </section>
+      </MotionReveal>
 
       {/* Calculator FAQs */}
       <section className="py-16 bg-white border-t border-slate-200">
