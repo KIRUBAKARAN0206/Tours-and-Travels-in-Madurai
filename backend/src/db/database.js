@@ -137,49 +137,49 @@ function seedInitialData() {
       [
         'dzire', 'Swift Dzire AC', 'Sedan', 'Up to 4 passengers', '4 Seats',
         '2 Large Bags', '2 Bags', 'Air conditioning', '₹13/km',
-        13, 14, 250, 300, 1600, 11, '/images/cars/dzire.png', 0,
+        13, 14, 250, 300, 1600, 11, '/images/cars/dzire.webp', 0,
         JSON.stringify(['Up to 4 passengers', 'Air conditioning', 'Sedan comfort', 'Clean & sanitized']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 1
       ],
       [
         'etios', 'Toyota Etios AC', 'Sedan', 'Up to 4 passengers', '4 Seats',
         'Extra Large Boot', '3 Bags', 'Air conditioning', '₹13/km',
-        13, 14, 250, 300, 1600, 11, '/images/cars/etios.png', 0,
+        13, 14, 250, 300, 1600, 11, '/images/cars/etios.webp', 0,
         JSON.stringify(['Up to 4 passengers', 'Spacious legroom', 'Huge luggage space', 'Smooth highway drive']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 2
       ],
       [
         'suv', 'Maruti Ertiga AC', 'Family SUV', 'Up to 6-7 passengers', '6-7 Seats',
         '3 Bags', '3 Bags', 'Dual AC', '₹18/km',
-        18, 18, 300, 400, 2200, 12, '/images/cars/ertiga.png', 0,
+        18, 18, 300, 400, 2200, 12, '/images/cars/ertiga.webp', 0,
         JSON.stringify(['Up to 6-7 passengers', 'Dual air conditioning', 'Foldable 3rd row', 'Family trip favorite']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 3
       ],
       [
         'innova', 'Toyota Innova AC', 'Luxury MPV', '7 Passengers', '7 Seats',
         '4 Bags', '4 Bags', 'Climate AC', '₹18/km',
-        18, 19, 300, 500, 2200, 12, '/images/cars/innova.png', 0,
+        18, 19, 300, 500, 2200, 12, '/images/cars/innova.webp', 0,
         JSON.stringify(['Captain seats', 'Long journey comfort', 'High highway stability', 'Ample boot space']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 4
       ],
       [
         'innova-crysta', 'Toyota Innova Crysta', 'VIP Luxury', '7 Passengers', '7 Seats',
         'Large Luggage Room', '4 Bags', 'High power dual AC', '₹20/km',
-        20, 22, 300, 500, 2600, 16, '/images/cars/crysta.png', 1,
+        20, 22, 300, 500, 2600, 16, '/images/cars/crysta.webp', 1,
         JSON.stringify(['VIP Reclining seats', 'Premium interiors', 'Ultra silent cabin', 'Long distance king']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 5
       ],
       [
         'tempo-12', 'Tempo Traveller AC (12 Seater)', 'Group Minibus', '12 Passengers', '12 Seats',
         'Heavy duty top carrier', '10+ Bags', 'Pushback AC', '₹23/km',
-        23, 25, 350, 600, 2700, 17, '/images/cars/tempo.png', 0,
+        23, 25, 350, 600, 2700, 17, '/images/cars/tempo.webp', 0,
         JSON.stringify(['12 Pushback luxury seats', 'Group pilgrimage & marriage', 'Individual AC vents', 'Audio/LED setup']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 6
       ],
       [
         'tempo-18', 'Tempo Traveller AC (18 Seater)', 'Large Group Luxury', '18 Passengers', '18 Seats',
         'Heavy duty top carrier', '15+ Bags', 'High Power Dual AC', '₹30/km',
-        30, 32, 350, 700, 2900, 18, '/images/cars/tempo.png', 0,
+        30, 32, 350, 700, 2900, 18, '/images/cars/tempo.webp', 0,
         JSON.stringify(['18 Pushback luxury seats', 'Spacious 2x1 seating layout', 'Large group holiday special', 'Audio/LED setup']),
         'Tollgate, parking, driver allowance, hills & state permit extra', 7
       ]
@@ -200,15 +200,15 @@ function seedInitialData() {
     `);
 
     const seedRoutes = [
-      ['madurai-chennai', 'Madurai', 'Chennai', 493, '493 km', '7 hr 30 min', '₹6,782', '₹6,782', '₹8,874', '₹10,353', 1, '/images/destinations/chennai.jpg', JSON.stringify(['Marina Beach', 'Kapaleeshwarar Temple', 'Chennai Airport Drop'])],
-      ['madurai-rameswaram', 'Madurai', 'Rameswaram', 173, '173 km', '3 hr 30 min', '₹2,816', '₹2,816', '₹3,460', '₹4,037', 1, '/images/destinations/rameswaram.jpg', JSON.stringify(['Ramanathaswamy Temple', 'Pamban Sea Bridge', 'Dhanushkodi Point'])],
-      ['madurai-kanyakumari', 'Madurai', 'Kanyakumari', 245, '245 km', '5 hr', '₹3,817', '₹3,817', '₹4,410', '₹5,145', 1, '/images/destinations/kanyakumari.jpg', JSON.stringify(['Vivekananda Rock', 'Thiruvalluvar Statue', 'Triveni Sangam Sunset'])],
-      ['madurai-coimbatore', 'Madurai', 'Coimbatore', 228, '228 km', '5 hr', '₹3,349', '₹3,349', '₹4,104', '₹4,788', 1, '/images/destinations/coimbatore.jpg', JSON.stringify(['Isha Yoga Center', 'Marudhamalai Murugan', 'Coimbatore Airport'])],
-      ['madurai-bangalore', 'Madurai', 'Bangalore', 435, '435 km', '8 hr', '₹6,307', '₹6,307', '₹7,830', '₹9,135', 0, '/images/destinations/bangalore.jpg', JSON.stringify(['Electronic City Drop', 'Majestic Junction', 'Bangalore Airport (BLR)'])],
-      ['madurai-trichy', 'Madurai', 'Trichy', 135, '135 km', '2 hr 15 min', '₹2,220', '₹2,220', '₹2,700', '₹3,150', 0, '/images/destinations/trichy.jpg', JSON.stringify(['Rockfort Temple', 'Srirangam Temple', 'Trichy Airport (TRZ)'])],
-      ['madurai-salem', 'Madurai', 'Salem', 229, '229 km', '4 hr 30 min', '₹3,714', '₹3,714', '₹4,122', '₹4,809', 0, '/images/destinations/salem.jpg', JSON.stringify(['Yercaud Foothills', 'Salem Junction', 'Direct Highway Drop'])],
-      ['madurai-pondicherry', 'Madurai', 'Pondicherry', 330, '330 km', '6 hr 30 min', '₹4,969', '₹4,969', '₹5,940', '₹6,930', 0, '/images/destinations/pondicherry.jpg', JSON.stringify(['Promenade Beach', 'Auroville Dome', 'French Colony'])],
-      ['madurai-trivandrum', 'Madurai', 'Trivandrum', 305, '305 km', '6 hr', '₹4,851', '₹4,851', '₹5,490', '₹6,405', 0, '/images/destinations/trivandrum.jpg', JSON.stringify(['Padmanabhaswamy Temple', 'Kovalam Beach', 'Trivandrum Airport (TRV)'])]
+      ['madurai-chennai', 'Madurai', 'Chennai', 493, '493 km', '7 hr 30 min', '₹6,782', '₹6,782', '₹8,874', '₹10,353', 1, '/images/destinations/chennai.webp', JSON.stringify(['Marina Beach', 'Kapaleeshwarar Temple', 'Chennai Airport Drop'])],
+      ['madurai-rameswaram', 'Madurai', 'Rameswaram', 173, '173 km', '3 hr 30 min', '₹2,816', '₹2,816', '₹3,460', '₹4,037', 1, '/images/destinations/rameswaram.webp', JSON.stringify(['Ramanathaswamy Temple', 'Pamban Sea Bridge', 'Dhanushkodi Point'])],
+      ['madurai-kanyakumari', 'Madurai', 'Kanyakumari', 245, '245 km', '5 hr', '₹3,817', '₹3,817', '₹4,410', '₹5,145', 1, '/images/destinations/kanyakumari.webp', JSON.stringify(['Vivekananda Rock', 'Thiruvalluvar Statue', 'Triveni Sangam Sunset'])],
+      ['madurai-coimbatore', 'Madurai', 'Coimbatore', 228, '228 km', '5 hr', '₹3,349', '₹3,349', '₹4,104', '₹4,788', 1, '/images/destinations/coimbatore.webp', JSON.stringify(['Isha Yoga Center', 'Marudhamalai Murugan', 'Coimbatore Airport'])],
+      ['madurai-bangalore', 'Madurai', 'Bangalore', 435, '435 km', '8 hr', '₹6,307', '₹6,307', '₹7,830', '₹9,135', 0, '/images/destinations/bangalore.webp', JSON.stringify(['Electronic City Drop', 'Majestic Junction', 'Bangalore Airport (BLR)'])],
+      ['madurai-trichy', 'Madurai', 'Trichy', 135, '135 km', '2 hr 15 min', '₹2,220', '₹2,220', '₹2,700', '₹3,150', 0, '/images/destinations/trichy.webp', JSON.stringify(['Rockfort Temple', 'Srirangam Temple', 'Trichy Airport (TRZ)'])],
+      ['madurai-salem', 'Madurai', 'Salem', 229, '229 km', '4 hr 30 min', '₹3,714', '₹3,714', '₹4,122', '₹4,809', 0, '/images/destinations/salem.webp', JSON.stringify(['Yercaud Foothills', 'Salem Junction', 'Direct Highway Drop'])],
+      ['madurai-pondicherry', 'Madurai', 'Pondicherry', 330, '330 km', '6 hr 30 min', '₹4,969', '₹4,969', '₹5,940', '₹6,930', 0, '/images/destinations/pondicherry.webp', JSON.stringify(['Promenade Beach', 'Auroville Dome', 'French Colony'])],
+      ['madurai-trivandrum', 'Madurai', 'Trivandrum', 305, '305 km', '6 hr', '₹4,851', '₹4,851', '₹5,490', '₹6,405', 0, '/images/destinations/trivandrum.webp', JSON.stringify(['Padmanabhaswamy Temple', 'Kovalam Beach', 'Trivandrum Airport (TRV)'])]
     ];
 
     for (const r of seedRoutes) {
@@ -228,42 +228,42 @@ function seedInitialData() {
       [
         'madurai-local', 'Madurai City Heritage Tour', 'மதுரை பாரம்பரிய சுற்றுலா',
         '1 Day (8 Hrs / 80 Km)', '₹1,800', 1800, '4.9', 'Heritage Places', 'City Special',
-        '/images/hero/meenakshi_amman_temple.jpg',
+        '/images/hero/meenakshi_amman_temple.webp',
         JSON.stringify(['Meenakshi Amman Temple', 'Thirumalai Nayak Palace', 'Gandhi Memorial Museum', 'Alagar Kovil (Azhagar Temple)', 'Vandiyur Mariamman Teppakulam']),
         'Experience the historic temple city with hassle-free doorstep pickup, palace tour, and darshan guidance.'
       ],
       [
         'rameswaram-tour', 'Madurai to Rameswaram Pilgrimage', 'ராமேஸ்வரம் புனித ஆன்மீகப் பயணம்',
         '1 or 2 Days', '₹2,816', 2816, '5.0', 'Temple Tours', 'Most Popular',
-        '/images/destinations/rameswaram.jpg',
+        '/images/destinations/rameswaram.webp',
         JSON.stringify(['Ramanathaswamy Temple (22 Theertham)', 'Pamban Sea Bridge', 'Dhanushkodi Ghost Town & Beach', 'Dr. APJ Abdul Kalam National Memorial', 'Agni Theertham']),
         'Sacred pilgrimage journey across the historical Pamban Sea Bridge and holy shore of Dhanushkodi.'
       ],
       [
         'kodaikanal-tour', 'Madurai to Kodaikanal Hill Escape', 'கொடைக்கானல் குளிர் சுற்றுலா',
         '2 Days / 1 Night', '₹4,500', 4500, '4.9', 'Hill Stations', 'Hill Escape',
-        '/images/destinations/kodaikanal.jpg',
+        '/images/destinations/kodaikanal.webp',
         JSON.stringify(['Silver Cascade Waterfall', 'Kodaikanal Star Lake & Boating', 'Pillar Rocks & Guna Caves', "Bryant Park & Coaker's Walk", 'Pine Forest']),
         'Relax in the Princess of Hill Stations. Crisp mountain air, mist, and scenic waterfalls.'
       ],
       [
         'kanyakumari-tour', 'Madurai to Kanyakumari Coastal Tour', 'கன்னியாகுமரி முக்கடல் சங்கமம்',
         '2 Days / 1 Night', '₹3,817', 3817, '4.8', 'Heritage Places', 'Coastal Sunrise',
-        '/images/destinations/kanyakumari.jpg',
+        '/images/destinations/kanyakumari.webp',
         JSON.stringify(['Vivekananda Rock Memorial', 'Thiruvalluvar 133ft Statue', 'Triveni Sangam Sunset & Sunrise', 'Bhagavathy Amman Temple', 'Padmanabhapuram Wooden Palace']),
         "Experience India's southernmost tip where Arabian Sea, Indian Ocean, and Bay of Bengal converge."
       ],
       [
         'coimbatore-isha', 'Madurai to Coimbatore & Isha Yoga', 'கோவை ஈஷா யோகா & மருதமலை சுற்றுலா',
         '1 or 2 Days', '₹3,349', 3349, '4.9', 'Temple Tours', 'Spiritual Circuit',
-        '/images/destinations/coimbatore.jpg',
+        '/images/destinations/coimbatore.webp',
         JSON.stringify(['Isha Yoga Center (Adiyogi 112ft)', 'Marudhamalai Murugan Temple', 'Dhyanalinga Meditation', 'GD Naidu Museum', 'Perur Pateeswarar Temple']),
         'Divine spiritual tour to Adiyogi and ancient temples of Coimbatore.'
       ],
       [
         'pondicherry-tour', 'Madurai to Pondicherry French Heritage', 'பாண்டிச்சேரி பிரெஞ்சு பாரம்பரிய சுற்றுலா',
         '2 Days / 1 Night', '₹4,969', 4969, '4.9', 'Heritage Places', 'Weekend Trip',
-        '/images/destinations/pondicherry.jpg',
+        '/images/destinations/pondicherry.webp',
         JSON.stringify(['Promenade Beach & Rock Beach', 'Auroville Matrimandir', 'Sri Aurobindo Ashram', 'French Quarter (White Town)', 'Paradise Beach Boat Ride']),
         'Charming French villas, peaceful beaches, and spiritual retreat at Auroville.'
       ]
@@ -293,26 +293,39 @@ function seedInitialData() {
 
   // Ensure existing seeded routes & packages use destination-specific HDR images
   const routeImages = [
-    ['madurai-chennai', '/images/destinations/chennai.jpg'],
-    ['madurai-rameswaram', '/images/destinations/rameswaram.jpg'],
-    ['madurai-kanyakumari', '/images/destinations/kanyakumari.jpg'],
-    ['madurai-coimbatore', '/images/destinations/coimbatore.jpg'],
-    ['madurai-bangalore', '/images/destinations/bangalore.jpg'],
-    ['madurai-trichy', '/images/destinations/trichy.jpg'],
-    ['madurai-salem', '/images/destinations/salem.jpg'],
-    ['madurai-pondicherry', '/images/destinations/pondicherry.jpg'],
-    ['madurai-trivandrum', '/images/destinations/trivandrum.jpg']
+    ['madurai-chennai', '/images/destinations/chennai.webp'],
+    ['madurai-rameswaram', '/images/destinations/rameswaram.webp'],
+    ['madurai-kanyakumari', '/images/destinations/kanyakumari.webp'],
+    ['madurai-coimbatore', '/images/destinations/coimbatore.webp'],
+    ['madurai-bangalore', '/images/destinations/bangalore.webp'],
+    ['madurai-trichy', '/images/destinations/trichy.webp'],
+    ['madurai-salem', '/images/destinations/salem.webp'],
+    ['madurai-pondicherry', '/images/destinations/pondicherry.webp'],
+    ['madurai-trivandrum', '/images/destinations/trivandrum.webp']
   ];
   const updRouteImg = db.prepare('UPDATE routes SET image = ? WHERE id = ?');
   for (const [id, img] of routeImages) updRouteImg.run(img, id);
 
   const pkgImages = [
-    ['rameswaram-tour', '/images/destinations/rameswaram.jpg'],
-    ['kodaikanal-tour', '/images/destinations/kodaikanal.jpg'],
-    ['kanyakumari-tour', '/images/destinations/kanyakumari.jpg'],
-    ['coimbatore-isha', '/images/destinations/coimbatore.jpg'],
-    ['pondicherry-tour', '/images/destinations/pondicherry.jpg']
+    ['madurai-local', '/images/hero/meenakshi_amman_temple.webp'],
+    ['rameswaram-tour', '/images/destinations/rameswaram.webp'],
+    ['kodaikanal-tour', '/images/destinations/kodaikanal.webp'],
+    ['kanyakumari-tour', '/images/destinations/kanyakumari.webp'],
+    ['coimbatore-isha', '/images/destinations/coimbatore.webp'],
+    ['pondicherry-tour', '/images/destinations/pondicherry.webp']
   ];
   const updPkgImg = db.prepare('UPDATE packages SET image = ? WHERE id = ?');
   for (const [id, img] of pkgImages) updPkgImg.run(img, id);
+
+  const vehicleImages = [
+    ['dzire', '/images/cars/dzire.webp'],
+    ['etios', '/images/cars/etios.webp'],
+    ['suv', '/images/cars/ertiga.webp'],
+    ['innova', '/images/cars/innova.webp'],
+    ['innova-crysta', '/images/cars/crysta.webp'],
+    ['tempo-12', '/images/cars/tempo.webp'],
+    ['tempo-18', '/images/cars/tempo.webp']
+  ];
+  const updVehImg = db.prepare('UPDATE vehicles SET car_photo = ? WHERE id = ?');
+  for (const [id, img] of vehicleImages) updVehImg.run(img, id);
 }

@@ -44,7 +44,7 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center space-x-3">
               <img
-                src="/images/logo/logo_emblem_navbar.png"
+                src="/images/logo/logo_emblem_navbar.webp"
                 alt="Tours and Travels in Madurai"
                 className="w-12 h-12 rounded-xl bg-white p-1 object-contain shadow"
               />
@@ -162,7 +162,7 @@ export default function Footer() {
             >
               <span className="text-slate-300 text-xs font-medium">Designed &amp; Developed by</span>
               <img
-                src="/images/logo/codethrive-logo.png"
+                src="/images/logo/codethrive-logo.webp"
                 alt="CodeThrive Infotech"
                 className="h-5 w-5 object-contain rounded-sm"
               />

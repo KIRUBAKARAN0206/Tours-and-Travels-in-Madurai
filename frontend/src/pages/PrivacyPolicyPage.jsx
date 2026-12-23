@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
         title="Privacy Policy"
         subtitle="How Tours and Travels in Madurai collects, protects, and uses your cab booking and travel enquiry details."
         badge="Customer Data Protection"
-        bgImage="/images/hero/meenakshi_amman_temple.jpg"
+        bgImage="/images/hero/meenakshi_amman_temple.webp"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20" data-no-rv="1">

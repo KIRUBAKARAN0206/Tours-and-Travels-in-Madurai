@@ -43,7 +43,7 @@ export default function ContactPage({ lang }) {
         title={tr.contactTitle}
         subtitle={tr.contactSub}
         badge="24/7 Support"
-        bgImage="/images/destinations/rameswaram.jpg"
+        bgImage="/images/destinations/rameswaram.webp"
       />
 
       {/* Decorative background orbs */}

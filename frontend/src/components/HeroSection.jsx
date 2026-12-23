@@ -143,8 +143,9 @@ export default function HeroSection({ lang, vehicles = [] }) {
               src={s.image}
               style={{ objectPosition: s.pos || 'center' }}
               alt={s.title}
-              decoding="sync"
-              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding={idx === 0 ? 'sync' : 'async'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
               className={`w-full h-full object-cover object-center ${
                 idx === slideIdx ? ['hx-kb', 'hx-kb2', 'hx-kb3'][idx % 3] : ''
               }`}
@@ -204,7 +205,7 @@ export default function HeroSection({ lang, vehicles = [] }) {
       </div>
 
       <div className="hx-road" aria-hidden="true">
-        <img className="hx-car hdr-car" src="/images/cars/dzire.png" alt="" />
+        <img className="hx-car hdr-car" src="/images/cars/dzire.webp" alt="" />
       </div>
 
       <div className="hx-prog" aria-hidden="true">

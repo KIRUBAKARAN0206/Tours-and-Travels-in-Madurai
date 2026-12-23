@@ -54,7 +54,7 @@ export default function AboutPage({ lang }) {
         title={tr.aboutTitle}
         subtitle="Dedicated to safe, transparent, and memorable travel experiences across Madurai, Tamil Nadu & South India since 2015."
         badge="Trusted Travel Partner"
-        bgImage="/images/hero/thirumalai_nayakkar_mahal.jpg"
+        bgImage="/images/hero/thirumalai_nayakkar_mahal.webp"
       />
 
       {/* Ambient decorative blurs */}
@@ -64,7 +64,7 @@ export default function AboutPage({ lang }) {
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="relative p-3 rounded-3xl bg-gradient-to-tr from-amber-400/20 via-amber-500/10 to-transparent border border-amber-400/40 shadow-xl">
               <img
-                src="/images/logo/logo_full.png"
+                src="/images/logo/logo_full.webp"
                 alt="Tours and Travels in Madurai Logo"
                 className="w-full max-w-xs mx-auto rounded-2xl animate-float"
               />

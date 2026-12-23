@@ -37,7 +37,7 @@ export default function TermsPage() {
         title="Terms & Conditions"
         subtitle="Clear, transparent cab rental, per-km billing, toll, driver batta, and travel guidelines for Tours and Travels in Madurai."
         badge="Service Guidelines"
-        bgImage="/images/hero/thirumalai_nayakkar_mahal.jpg"
+        bgImage="/images/hero/thirumalai_nayakkar_mahal.webp"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20" data-no-rv="1">

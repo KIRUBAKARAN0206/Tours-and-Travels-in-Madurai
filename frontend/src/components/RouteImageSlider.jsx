@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 
 const MADURAI_ORIGIN_IMAGES = {
-  'madurai-rameswaram': '/images/hero/meenakshi_amman_temple.jpg',
-  'madurai-coimbatore': '/images/hero/thirumalai_nayakkar_mahal.jpg',
-  'madurai-kanyakumari': '/images/hero/meenakshi_gopuram_sunset.jpg',
-  'madurai-chennai': '/images/hero/madurai_skyline.jpg',
-  'madurai-bangalore': '/images/hero/madurai_city_by_night.jpg',
-  'madurai-trichy': '/images/hero/meenakshi_amman_temple.jpg',
-  'madurai-salem': '/images/hero/madurai_skyline.jpg',
-  'madurai-pondicherry': '/images/hero/thirumalai_nayakkar_mahal.jpg',
-  'madurai-trivandrum': '/images/hero/meenakshi_gopuram_sunset.jpg'
+  'madurai-rameswaram': '/images/hero/meenakshi_amman_temple.webp',
+  'madurai-coimbatore': '/images/hero/thirumalai_nayakkar_mahal.webp',
+  'madurai-kanyakumari': '/images/hero/meenakshi_gopuram_sunset.webp',
+  'madurai-chennai': '/images/hero/madurai_skyline.webp',
+  'madurai-bangalore': '/images/hero/madurai_city_by_night.webp',
+  'madurai-trichy': '/images/hero/meenakshi_amman_temple.webp',
+  'madurai-salem': '/images/hero/madurai_skyline.webp',
+  'madurai-pondicherry': '/images/hero/thirumalai_nayakkar_mahal.webp',
+  'madurai-trivandrum': '/images/hero/meenakshi_gopuram_sunset.webp'
 };
 
 export default function RouteImageSlider({ route, heightClass = 'h-40', staggerMs = 0 }) {
-  const originImg = MADURAI_ORIGIN_IMAGES[route.id] || '/images/hero/meenakshi_amman_temple.jpg';
+  const originImg = MADURAI_ORIGIN_IMAGES[route.id] || '/images/hero/meenakshi_amman_temple.webp';
   const destImg = route.image;
   const slides = [
     { src: originImg, city: route.from },
@@ -41,6 +41,7 @@ export default function RouteImageSlider({ route, heightClass = 'h-40', staggerM
             <img
               src={s.src}
               alt={`${route.from} to ${route.to} - ${s.city}`}
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
             />

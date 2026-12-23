@@ -178,7 +178,13 @@ export default function HomePage({ lang, catalog }) {
             >
               <div>
                 <div className="relative h-48">
-                  <img src={pkg.image} alt={pkg.title} className="w-full h-full object-cover hdr-photo" />
+                  <img
+                    src={pkg.image}
+                    alt={pkg.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover hdr-photo"
+                  />
                   <div className="absolute top-3 left-3 bg-slate-950/85 text-amber-400 text-[11px] font-black px-3 py-1 rounded-full">
                     {pkg.duration}
                   </div>

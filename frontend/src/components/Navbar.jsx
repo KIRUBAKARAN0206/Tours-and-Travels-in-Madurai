@@ -25,7 +25,7 @@ export default function Navbar({ lang, setLang }) {
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
           <Link to="/" className="min-w-0 flex items-center space-x-2 sm:space-x-3 group">
             <img
-              src="/images/logo/logo_emblem_navbar.png"
+              src="/images/logo/logo_emblem_navbar.webp"
               alt="Tours and Travels in Madurai"
               className="h-10 sm:h-12 w-auto object-contain rounded-xl shrink-0 group-hover:scale-105 transition-transform"
             />

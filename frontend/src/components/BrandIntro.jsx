@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 
 const CAR_CYCLE = [
-  '/images/cars/dzire.png',
-  '/images/cars/ertiga.png',
-  '/images/cars/innova.png',
-  '/images/cars/tempo.png',
-  '/images/cars/etios.png',
-  '/images/cars/crysta.png'
+  '/images/cars/dzire.webp',
+  '/images/cars/ertiga.webp',
+  '/images/cars/innova.webp',
+  '/images/cars/tempo.webp',
+  '/images/cars/etios.webp',
+  '/images/cars/crysta.webp'
 ];
 
 export default function BrandIntro() {
@@ -15,9 +15,9 @@ export default function BrandIntro() {
     const existingSp = document.getElementById('sp');
     if (existingSp) existingSp.remove();
 
-    const logoSrc = '/images/logo/logo_full.png';
-    const templeSrc = '/images/hero/meenakshi_amman_temple.jpg';
-    const templeWideSrc = '/images/hero/meenakshi_amman_temple_wide.jpg';
+    const logoSrc = '/images/logo/logo_full.webp';
+    const templeSrc = '/images/hero/meenakshi_amman_temple.webp';
+    const templeWideSrc = '/images/hero/meenakshi_amman_temple_wide.webp';
 
     const sp = document.createElement('div');
     sp.id = 'sp';
@@ -108,16 +108,6 @@ export default function BrandIntro() {
       const doc = document.documentElement;
       pgb.style.width =
         (doc.scrollTop / Math.max(1, doc.scrollHeight - window.innerHeight)) * 100 + '%';
-      if (ioStarted) {
-        document.querySelectorAll('[data-rv="out"]').forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight + 80) {
-            io.unobserve(el);
-            el.setAttribute('data-rv', 'in');
-            setTimeout(() => el.removeAttribute('data-rv'), 1300);
-          }
-        });
-      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 

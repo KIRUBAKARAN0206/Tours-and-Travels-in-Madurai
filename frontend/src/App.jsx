@@ -13,6 +13,7 @@ import BookPage from './pages/BookPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
+import { DEFAULT_CATALOG } from './data/catalogFallback';
 import { api } from './services/api';
 
 function ScrollToTop() {
@@ -25,13 +26,7 @@ function ScrollToTop() {
 
 export default function App() {
   const [lang, setLang] = useState('en');
-  const [catalog, setCatalog] = useState({
-    business: {},
-    vehicles: [],
-    routes: [],
-    packages: [],
-    reviews: []
-  });
+  const [catalog, setCatalog] = useState(DEFAULT_CATALOG);
 
   const refreshCatalog = useCallback(() => {
     api

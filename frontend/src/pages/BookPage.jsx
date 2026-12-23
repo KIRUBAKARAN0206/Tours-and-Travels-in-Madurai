@@ -103,7 +103,7 @@ export default function BookPage({ catalog }) {
         title="Madurai Cab Booking Online"
         subtitle="Book 24 hours taxi in Madurai for Madurai Airport to Hotel taxi, Meenakshi Temple tour taxi, Sedan (Dzire/Etios), 7 seater Innova Crysta & 12/17 seater Tempo Traveller."
         badge="Instant Booking ID & WhatsApp Confirmation"
-        bgImage="/images/hero/meenakshi_gopuram_sunset.jpg"
+        bgImage="/images/hero/meenakshi_gopuram_sunset.webp"
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20" data-no-rv="1">

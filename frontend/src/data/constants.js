@@ -9,8 +9,8 @@ export const BUSINESS_INFO = {
 
 export const HERO_SLIDES = [
   {
-    image: '/images/hero/meenakshi_amman_temple.jpg',
-    wideImage: '/images/hero/meenakshi_amman_temple_wide.jpg',
+    image: '/images/hero/meenakshi_amman_temple.webp',
+    wideImage: '/images/hero/meenakshi_amman_temple_wide.webp',
     pos: 'center center',
     place: 'Meenakshi Amman Temple',
     sub: 'Madurai · Temple towers & the Golden Lotus Tank',
@@ -19,7 +19,7 @@ export const HERO_SLIDES = [
     desc: 'Doorstep pickup, temple visit and city tour in a clean AC cab with a friendly local chauffeur.'
   },
   {
-    image: '/images/hero/thirumalai_nayakkar_mahal.jpg',
+    image: '/images/hero/thirumalai_nayakkar_mahal.webp',
     pos: '50% 60%',
     place: 'Thirumalai Nayakkar Mahal',
     sub: 'Madurai · Built in 1636',
@@ -28,7 +28,7 @@ export const HERO_SLIDES = [
     desc: 'Explore Indo-Saracenic grandeur, giant pillars and the evening light and sound show in comfort.'
   },
   {
-    image: '/images/hero/madurai_city_by_night.jpg',
+    image: '/images/hero/madurai_city_by_night.webp',
     pos: '50% 40%',
     place: 'Madurai City by Night',
     sub: 'The Sleepless Temple City',
@@ -37,7 +37,7 @@ export const HERO_SLIDES = [
     desc: 'Glowing gopurams, famous street food and safe late-night drops with trusted drivers.'
   },
   {
-    image: '/images/hero/meenakshi_gopuram_sunset.jpg',
+    image: '/images/hero/meenakshi_gopuram_sunset.webp',
     pos: '50% 28%',
     place: 'Meenakshi Temple Gopuram',
     sub: 'Madurai · Sunset glow on the east tower',
@@ -46,7 +46,7 @@ export const HERO_SLIDES = [
     desc: 'Madurai Meenakshi, Rameswaram & Palani pilgrimages with trusted chauffeurs.'
   },
   {
-    image: '/images/hero/madurai_skyline.jpg',
+    image: '/images/hero/madurai_skyline.webp',
     pos: '50% 50%',
     place: 'Madurai Skyline',
     sub: 'Gopuram views across the city',

@@ -35,7 +35,7 @@ export default function PackagesPage({ lang, catalog }) {
         title={tr.packagesTitle}
         subtitle="Madurai temple tour taxi, Madurai Rameswaram tour package, Tamil Nadu tour package taxi & South India tour cab booking with optional Hindi speaking driver for families."
         badge="Best Holiday Deals"
-        bgImage="/images/hero/meenakshi_amman_temple.jpg"
+        bgImage="/images/hero/meenakshi_amman_temple.webp"
       />
 
       <ScrollPackagesStrip packages={packages} />

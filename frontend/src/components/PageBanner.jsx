@@ -5,7 +5,7 @@ export default function PageBanner({
   title,
   subtitle,
   badge = 'Tours & Travels in Madurai',
-  bgImage = '/images/hero/meenakshi_gopuram_sunset.jpg'
+  bgImage = '/images/hero/meenakshi_gopuram_sunset.webp'
 }) {
   return (
     <section className="relative py-20 sm:py-24 overflow-hidden bg-slate-950 text-white">

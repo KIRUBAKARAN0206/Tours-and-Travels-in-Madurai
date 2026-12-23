@@ -36,7 +36,7 @@ Please confirm cab availability.`;
         title={tr.routesTitle}
         subtitle="Madurai to Rameswaram taxi, Madurai to Kanyakumari taxi, Madurai to Kodaikanal taxi, Madurai to Trichy taxi & Madurai to Chennai one way taxi with transparent cab prices."
         badge="Direct Intercity Cabs"
-        bgImage="/images/hero/madurai_skyline.jpg"
+        bgImage="/images/hero/madurai_skyline.webp"
       />
 
       <AnimatedRouteMap routes={routes} />

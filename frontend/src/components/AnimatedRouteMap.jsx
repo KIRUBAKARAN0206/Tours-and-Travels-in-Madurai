@@ -151,7 +151,7 @@ export default function AnimatedRouteMap({ routes = [] }) {
             </g>
           ))}
           <g ref={carRef}>
-            <image href="/images/cars/dzire.png" x="-52" y="-56" width="104" height="62" />
+            <image href="/images/cars/dzire.webp" x="-52" y="-56" width="104" height="62" />
           </g>
         </svg>
 
