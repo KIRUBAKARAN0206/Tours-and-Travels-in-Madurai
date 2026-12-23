@@ -1,0 +1,8 @@
+[build]
+  # The site is the Vite app in frontend/, which has its own package.json and lockfile.
+  # command and publish are relative to this directory.
+  base = "frontend"
+  # Install here explicitly: some deploys only install the root package.json,
+  # which leaves Vite missing.
+  command = "npm ci && npm run build"
+  publish = "dist"
