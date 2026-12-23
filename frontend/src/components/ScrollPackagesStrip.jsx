@@ -15,8 +15,14 @@ export default function ScrollPackagesStrip({ packages = [] }) {
     const track = trackRef.current;
     if (!wrap || !track || packages.length === 0) return undefined;
 
+    let wrapHeight = 1;
+    let maxScrollX = 0;
     const syncHeight = () => {
-      const target = track.scrollWidth - window.innerWidth + (window.innerHeight - 80) + 60;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 80;
+      maxScrollX = Math.max(0, track.scrollWidth - vw);
+      const target = Math.max(vh + 400, maxScrollX + vh + 60);
+      wrapHeight = target - vh;
       if (Math.abs(wrap.offsetHeight - target) > 4) {
         wrap.style.height = target + 'px';
       }
@@ -25,40 +31,41 @@ export default function ScrollPackagesStrip({ packages = [] }) {
     let ticking = false;
     const update = () => {
       ticking = false;
-      syncHeight();
+      const vw = window.innerWidth;
       const vh = window.innerHeight - 80;
-      const h = wrap.offsetHeight - vh;
-      if (h <= 0) return;
+      if (wrapHeight <= 0) return;
       const rect = wrap.getBoundingClientRect();
       if (rect.bottom < -50 || rect.top > window.innerHeight + 50) return;
 
-      const p = clamp(-(rect.top - 80) / h, 0, 1);
-      const vw = window.innerWidth;
-      track.style.transform = `translateX(${-p * (track.scrollWidth - vw)}px)`;
+      const p = clamp(-(rect.top - 80) / wrapHeight, 0, 1);
+      const tx = -p * maxScrollX;
+      track.style.transform = `translate3d(${tx.toFixed(1)}px,0,0)`;
 
+      const cardW = cardRefs.current[0]?.offsetWidth || Math.min(vw * 0.78, 600);
+      const padLeft = vw * 0.08;
+      const step = cardW + 26;
       let closest = 0;
       let minDist = 1e9;
       cardRefs.current.forEach((card, idx) => {
         if (!card) return;
-        const r = card.getBoundingClientRect();
-        const center = r.left + r.width / 2;
+        const center = padLeft + idx * step + cardW / 2 + tx;
         const dist = Math.abs(center - vw / 2);
         if (dist < minDist) {
           minDist = dist;
           closest = idx;
         }
         const ratio = clamp(dist / (vw * 0.6), 0, 1);
-        card.style.transform = `scale(${1 - ratio * 0.1})`;
-        card.style.opacity = 1 - ratio * 0.35;
+        card.style.transform = `scale(${(1 - ratio * 0.1).toFixed(3)})`;
+        card.style.opacity = (1 - ratio * 0.35).toFixed(3);
         const bg = card.firstChild;
         if (bg) {
-          bg.style.transform = `translateX(${(center - vw / 2) * -0.12}px) scale(1.25)`;
+          bg.style.transform = `translate3d(${((center - vw / 2) * -0.1).toFixed(1)}px,0,0) scale(1.22)`;
         }
       });
 
       setActiveIdx((prev) => (prev === closest ? prev : closest));
       if (barRef.current) {
-        barRef.current.style.width = p * 100 + '%';
+        barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
       }
     };
 
@@ -90,7 +97,7 @@ export default function ScrollPackagesStrip({ packages = [] }) {
   };
 
   return (
-    <div className="st-t" ref={wrapRef} style={{ height: '600vh' }}>
+    <div className="st-t" ref={wrapRef} style={{ height: '380vh' }}>
       <div className="st-s ps-pk">
         <div className="ps-head">
           <span className="st-k">Handpicked packages</span>

@@ -1,20 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Car, Check, ChevronLeft, ChevronRight, Luggage, Snowflake, Users } from 'lucide-react';
 
 const parseNum = (val) => parseInt(String(val).replace(/[^\d]/g, ''), 10) || 0;
 
 export default function HomeFleetSection({ vehicles = [] }) {
+  const sectionRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (paused || vehicles.length <= 1) return undefined;
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || vehicles.length <= 1) return undefined;
     const t = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % vehicles.length);
     }, 4500);
     return () => clearInterval(t);
-  }, [paused, vehicles.length]);
+  }, [paused, inView, vehicles.length]);
 
   if (vehicles.length === 0) return null;
 
@@ -28,14 +41,21 @@ export default function HomeFleetSection({ vehicles = [] }) {
 
   return (
     <section
+      ref={sectionRef}
       className="py-16 bg-slate-950 text-white relative overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       data-no-rv="1"
     >
-      {/* Ambient radial lighting */}
-      <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      {/* Ambient radial lighting (pure gradient, zero blur filter lag) */}
+      <div
+        className="absolute -top-24 left-1/4 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.16) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%)' }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -74,14 +94,22 @@ export default function HomeFleetSection({ vehicles = [] }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Left: Car Spotlight with animated glow & glide */}
             <div className="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[320px]">
-              <div className="absolute w-72 h-44 rounded-full bg-amber-400/20 blur-3xl animate-pulse" />
+              <div
+                className="absolute w-80 h-48 rounded-full pointer-events-none"
+                style={{ background: 'radial-gradient(circle, rgba(251,191,36,0.28) 0%, transparent 72%)' }}
+              />
               <img
                 key={active.id}
                 src={active.carPhoto}
                 alt={active.name}
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 max-h-64 sm:max-h-72 w-auto object-contain hdr-car animate-float transition-all duration-500"
               />
-              <div className="w-64 h-4 rounded-full bg-black/70 blur-md -mt-2" />
+              <div
+                className="w-64 h-4 rounded-full -mt-2 pointer-events-none"
+                style={{ background: 'radial-gradient(ellipse, rgba(0,0,0,0.65) 0%, transparent 75%)' }}
+              />
 
               <div className="flex items-center space-x-3 mt-5">
                 <button
@@ -244,6 +272,8 @@ export default function HomeFleetSection({ vehicles = [] }) {
                   <img
                     src={v.carPhoto}
                     alt={v.name}
+                    loading="lazy"
+                    decoding="async"
                     className={`max-h-12 object-contain transition-transform duration-300 ${
                       isSel ? 'scale-110' : 'group-hover:scale-105 opacity-80 group-hover:opacity-100'
                     }`}

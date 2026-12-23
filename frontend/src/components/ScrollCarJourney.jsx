@@ -28,14 +28,14 @@ const JOURNEY_STOPS = [
 ];
 
 const MARKUP = `
-<div class="st-t" id="st-a" style="height:340vh"><div class="st-s st-dk"><span class="st-k">Your ride, built for comfort</span><h2 class="st-h" style="color:#fff" id="st-atx">Choosing your cab&hellip;</h2><div class="st-asv" id="st-asv"></div><div class="st-bar"><i id="st-abar"></i></div><div class="st-feat" id="st-feat"><span>&#10052;&#65039; Air-conditioned comfort</span><span>&#129523; Large luggage boot</span><span>&#128205; GPS tracked trips</span><span>&#129489;&#8205;&#9992;&#65039; Verified chauffeurs</span><span>&#129532; Sanitized every trip</span><span>&#128176; Fixed per-km fares</span></div><div class="st-fl" id="st-fl"></div><a class="st-btn" id="st-acta" href="/book">Book This Ride &rarr;</a></div></div>
-<div class="st-t" id="st-j" style="height:640vh"><div class="st-s rl"><div id="rl-bgs"></div><div class="rl-grade" id="rl-grade" style="background:linear-gradient(rgba(20,16,60,.45),rgba(10,10,40,.58));opacity:0"></div><div class="rl-flare" id="rl-flare"></div><div class="rl-poles" id="rl-poles"></div>
+<div class="st-t" id="st-a" style="height:210vh"><div class="st-s st-dk"><span class="st-k">Your ride, built for comfort</span><h2 class="st-h" style="color:#fff" id="st-atx">Choosing your cab&hellip;</h2><div class="st-asv" id="st-asv"></div><div class="st-bar"><i id="st-abar"></i></div><div class="st-feat" id="st-feat"><span>&#10052;&#65039; Air-conditioned comfort</span><span>&#129523; Large luggage boot</span><span>&#128205; GPS tracked trips</span><span>&#129489;&#8205;&#9992;&#65039; Verified chauffeurs</span><span>&#129532; Sanitized every trip</span><span>&#128176; Fixed per-km fares</span></div><div class="st-fl" id="st-fl"></div><a class="st-btn" id="st-acta" href="/book">Book This Ride &rarr;</a></div></div>
+<div class="st-t" id="st-j" style="height:380vh"><div class="st-s rl"><div id="rl-bgs"></div><div class="rl-grade" id="rl-grade" style="background:linear-gradient(rgba(20,16,60,.45),rgba(10,10,40,.58));opacity:0"></div><div class="rl-flare" id="rl-flare"></div><div class="rl-poles" id="rl-poles"></div>
 <div class="rl-hud"><span class="rl-live"><i></i>LIVE JOURNEY &middot; MADURAI TO KANYAKUMARI</span><h2 id="st-jn">Madurai</h2><p id="st-jd">The temple city</p>
 <div class="rl-trk" id="rl-trk"><i class="rl-line"><b id="rl-fill"></b></i></div>
 <div class="rl-chips"><span>&#128205; <b id="st-jk">0 km</b></span><span>&#128338; <b id="rl-clk">6:00 AM</b></span><span>&#9889; <b id="rl-spd">0 km/h</b></span><span>&#128663; <b id="rl-veh">Dzire Sedan</b></span></div></div>
-<div class="rl-road" id="rl-road"><i class="rl-dash" id="rl-dash"></i><i class="rl-streak" id="rl-streak"></i><i class="rl-grain"></i></div>
+<div class="rl-road" id="rl-road"><i class="rl-dash" id="rl-dash"></i><i class="rl-streak" id="rl-streak"></i></div>
 <div class="rl-carw" id="st-car"><div class="rl-beam" id="rl-beam"></div><div class="rl-shd"></div></div></div></div>
-<div class="st-t" id="st-w" style="height:220vh">
+<div class="st-t" id="st-w" style="height:150vh">
   <div class="st-s st-pr-wrap">
     <div class="st-pr-bg" aria-hidden="true">
       <div class="st-pr-orb st-pr-orb1"></div>
@@ -82,7 +82,8 @@ export default function ScrollCarJourney() {
     const rlGrade = q('rl-grade');
     const rlBeam = q('rl-beam');
     const rlFlare = q('rl-flare');
-    const rlRoad = q('rl-road');
+    const rlDash = q('rl-dash');
+    const rlStreak = q('rl-streak');
     const rlFill = q('rl-fill');
     const stJn = q('st-jn');
     const stJd = q('st-jd');
@@ -94,13 +95,23 @@ export default function ScrollCarJourney() {
     const stWbar = q('st-wbar');
     const wpills = [...q('st-wpills').children];
 
-    const getProgress = (el) => {
-      if (!el) return -1;
-      const h = el.offsetHeight - vh;
-      if (h <= 0) return -1;
+    let hA = 1;
+    let hJ = 1;
+    let hW = 1;
+    const syncHeights = () => {
+      vw = window.innerWidth;
+      vh = window.innerHeight - 80;
+      hA = Math.max(1, (stA?.offsetHeight || 0) - vh);
+      hJ = Math.max(1, (stJ?.offsetHeight || 0) - vh);
+      hW = Math.max(1, (stW?.offsetHeight || 0) - vh);
+    };
+    syncHeights();
+
+    const getProgress = (el, trackSpan) => {
+      if (!el || trackSpan <= 0) return -1;
       const r = el.getBoundingClientRect();
-      const top = r.top - 80;
-      return r.bottom < 0 || r.top > window.innerHeight ? -1 : clamp(-top / h, 0, 1);
+      if (r.bottom < -40 || r.top > window.innerHeight + 40) return -1;
+      return clamp(-(r.top - 80) / trackSpan, 0, 1);
     };
 
     const asv = q('st-asv');
@@ -163,7 +174,7 @@ export default function ScrollCarJourney() {
 
     const polesEl = q('rl-poles');
     const poles = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       const p = document.createElement('div');
       p.className = 'rl-pole';
       p.style.willChange = 'transform';
@@ -189,19 +200,19 @@ export default function ScrollCarJourney() {
       ticking = false;
 
       // 1. Assembly puzzle
-      let p = getProgress(stA);
+      let p = getProgress(stA, hA);
       if (p >= 0) {
         pieces.forEach((piece, idx) => {
           const t = smooth(clamp((p - 0.04 - idx * 0.07) / 0.3, 0, 1));
           const inv = 1 - t;
-          piece.k.style.transform = `translate3d(${piece.x * inv}px,${piece.y * inv}px,0) rotate(${
-            piece.r * inv
-          }deg)`;
+          piece.k.style.transform = `translate3d(${(piece.x * inv).toFixed(1)}px,${(
+            piece.y * inv
+          ).toFixed(1)}px,0) rotate(${(piece.r * inv).toFixed(1)}deg)`;
           piece.k.style.opacity = String(clamp(t * 8, 0, 1));
         });
         featEls.forEach((el, idx) => el.classList.toggle('on', p > 0.42 + idx * 0.07));
         flItems.forEach((el, idx) => el.classList.toggle('on', p > 0.8 + idx * 0.02));
-        stAbar.style.width = clamp(p / 0.9, 0, 1) * 100 + '%';
+        stAbar.style.transform = `scaleX(${clamp(p / 0.9, 0, 1).toFixed(4)})`;
         const ready = p > 0.9;
         const nextAtx = ready
           ? 'Ready to roll! 🚖'
@@ -221,7 +232,7 @@ export default function ScrollCarJourney() {
       }
 
       // 2. Live road journey
-      p = getProgress(stJ);
+      p = getProgress(stJ, hJ);
       if (p >= 0) {
         const s = p * 5;
         bgDivs.forEach((bg, idx) => {
@@ -229,12 +240,15 @@ export default function ScrollCarJourney() {
           let op = 1 - clamp((Math.abs(d - 0.5) - 0.38) / 0.2, 0, 1);
           if (idx === 0 && d < 0.5) op = 1;
           if (idx === 4 && d > 0.5) op = 1;
-          bg.style.opacity = op.toFixed(3);
           if (op > 0.005) {
             const c = clamp(d, -0.3, 1.3);
+            bg.style.visibility = 'visible';
+            bg.style.opacity = op.toFixed(3);
             bg.style.transform = `translate3d(${((0.5 - c) * 2.5).toFixed(2)}%,0,0)`;
             bg.style.zIndex = String(idx);
           } else {
+            bg.style.visibility = 'hidden';
+            bg.style.opacity = '0';
             bg.style.zIndex = '-1';
           }
         });
@@ -244,15 +258,15 @@ export default function ScrollCarJourney() {
         rlBeam.style.opacity = (0.12 + night * 0.85).toFixed(3);
         const flareOp = 0.5 - Math.abs(p - 0.12) * 1.5 > 0 ? 0.5 - Math.abs(p - 0.12) * 1.5 : 0;
         rlFlare.style.opacity = flareOp.toFixed(3);
-        rlFlare.style.transform = `translate3d(${78 - p * 70}vw,0,0)`;
+        rlFlare.style.transform = `translate3d(${(78 - p * 70).toFixed(2)}vw,0,0)`;
 
         poles.forEach((pole, idx) => {
-          const x = ((idx * (vw + 260)) / 6 + p * 11000) % (vw + 260) - 130;
+          const x = ((idx * (vw + 260)) / 4 + p * 8000) % (vw + 260) - 130;
           pole.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
         });
 
-        rlRoad.style.setProperty('--rx', (p * 9000).toFixed(0) + 'px');
-        rlRoad.style.setProperty('--sx', (p * 22000).toFixed(0) + 'px');
+        rlDash.style.transform = `translate3d(${-((p * 6500) % 110).toFixed(1)}px,0,0)`;
+        rlStreak.style.transform = `translate3d(${-((p * 14000) % 114).toFixed(1)}px,0,0)`;
         carWrap.style.transform = `translate3d(0,${(
           Math.sin(p * 1100) * 2 +
           Math.sin(p * 330) * 1.2
@@ -262,18 +276,18 @@ export default function ScrollCarJourney() {
         if (stopIdx !== activeStop) {
           activeStop = stopIdx;
           stJn.textContent = JOURNEY_STOPS[stopIdx][0];
-          stJn.classList.remove('st-sw');
-          void stJn.offsetWidth;
-          stJn.classList.add('st-sw');
           stJd.textContent = JOURNEY_STOPS[stopIdx][1];
           carImg.src = JOURNEY_STOPS[stopIdx][3];
-          carImg.classList.remove('rl-in');
-          void carImg.offsetWidth;
-          carImg.classList.add('rl-in');
           rlVeh.textContent = JOURNEY_STOPS[stopIdx][4];
+          stJn.classList.remove('st-sw');
+          carImg.classList.remove('rl-in');
+          requestAnimationFrame(() => {
+            stJn.classList.add('st-sw');
+            carImg.classList.add('rl-in');
+          });
         }
 
-        rlFill.style.width = (p * 100).toFixed(2) + '%';
+        rlFill.style.transform = `scaleX(${p.toFixed(4)})`;
         stopDots.forEach((dot, idx) => {
           dot.classList.toggle('on', p >= (idx + 0.5) / 5 - 0.01);
           dot.classList.toggle('cur', idx === stopIdx);
@@ -304,7 +318,7 @@ export default function ScrollCarJourney() {
       }
 
       // 3. Word-by-word uppercase promise + animated pills
-      p = getProgress(stW);
+      p = getProgress(stW, hW);
       if (p >= 0) {
         const count = Math.floor(clamp(p * 1.45, 0, 1) * wordSpans.length);
         if (count !== lastWordsCount) {
@@ -319,7 +333,7 @@ export default function ScrollCarJourney() {
             );
           });
         }
-        stWbar.style.width = (clamp(p * 1.25, 0, 1) * 100).toFixed(1) + '%';
+        stWbar.style.transform = `scaleX(${clamp(p * 1.25, 0, 1).toFixed(4)})`;
         wpills.forEach((pill, idx) => {
           pill.classList.toggle('on', p > 0.15 + idx * 0.16);
         });
@@ -334,8 +348,7 @@ export default function ScrollCarJourney() {
     };
 
     const onResize = () => {
-      vw = window.innerWidth;
-      vh = window.innerHeight - 80;
+      syncHeights();
       update();
     };
 

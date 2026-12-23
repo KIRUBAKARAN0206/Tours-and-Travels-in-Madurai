@@ -34,12 +34,17 @@ export default function ScrollFleetShowcase({ vehicles = [] }) {
         if (!img) return;
         const delta = idx - pos;
         const abs = Math.abs(delta);
-        img.style.transform = `translateX(${delta * spread}px) scale(${
-          1.08 - clamp(abs, 0, 1) * 0.38
-        })`;
-        img.style.opacity = clamp(1 - abs * 0.4, 0, 1);
+        if (abs > 2.2) {
+          img.style.visibility = 'hidden';
+          return;
+        }
+        img.style.visibility = 'visible';
+        img.style.transform = `translate3d(${(delta * spread).toFixed(1)}px,0,0) scale(${(
+          1.08 -
+          clamp(abs, 0, 1) * 0.38
+        ).toFixed(3)})`;
+        img.style.opacity = clamp(1 - abs * 0.4, 0, 1).toFixed(3);
         img.style.zIndex = 10 - Math.round(abs * 3);
-        img.style.filter = `blur(${clamp(abs - 0.75, 0, 1.5) * 1.6}px)`;
       });
 
       const nearest = Math.round(pos);
@@ -93,6 +98,8 @@ export default function ScrollFleetShowcase({ vehicles = [] }) {
               }}
               src={v.carPhoto}
               alt={v.name}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
             />
           ))}
         </div>

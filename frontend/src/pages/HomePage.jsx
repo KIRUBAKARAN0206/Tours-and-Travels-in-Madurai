@@ -28,7 +28,7 @@ export default function HomePage({ lang, catalog }) {
       <ScrollCarJourney />
 
       {/* 4 Trust Pillars */}
-      <section className="py-10 bg-white/85 backdrop-blur-md border-y border-slate-200/80 shadow-xs">
+      <section className="py-10 bg-white/95 border-y border-slate-200/80 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="premium-card bg-gradient-to-br from-amber-500/10 via-amber-50/50 to-white border-2 border-amber-200/80 rounded-2xl p-5 flex items-center space-x-4 shadow-sm hover:-translate-y-1 transition-all">

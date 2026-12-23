@@ -26,30 +26,18 @@ export default function BrandIntro() {
     html += `<picture class="w-full h-full block"><source media="(min-width: 768px)" srcset="${templeWideSrc}" /><img class="sp-bg-img" src="${templeSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" /></picture>`;
     html += '</div><div class="vg"></div><div class="fr"></div>';
 
-    const bands = [
-      [54, 30],
-      [69, 26.5],
-      [73, 12],
-      [88.2, 4]
-    ];
     html +=
       '<div class="lg"><div class="dust">' +
       Array.from(
-        { length: 14 },
+        { length: 4 },
         (_, i) =>
-          `<i style="--x:${(i * 41 + 6) % 100}%;--s:${3 + ((i * 5) % 7)}px;--d:${
-            6 + ((i * 3) % 6)
-          }s;--dl:${(-i * 0.9).toFixed(2)}s"></i>`
+          `<i style="--x:${(i * 23 + 12) % 90}%;--s:${4 + (i % 4) * 2}px;--d:${
+            4 + (i % 3)
+          }s;--dl:${(-i * 0.7).toFixed(2)}s"></i>`
       ).join('') +
       '</div>';
 
-    html += `<div class="lgw"><div class="emb"><div class="ei"><img src="${logoSrc}" alt="Tours and Travels in Madurai"></div></div>`;
-    bands.forEach((b, i) => {
-      html += `<div class="bd" style="clip-path:inset(${b[0]}% 0 ${b[1]}% 0);--t:${(
-        1.5 +
-        i * 0.3
-      ).toFixed(2)}s"><img src="${logoSrc}" alt=""></div>`;
-    });
+    html += `<div class="lgw"><div class="emb"><div class="ei"><img src="${logoSrc}" alt="Tours and Travels in Madurai" decoding="sync"></div></div>`;
     html += `<div class="shn" style="-webkit-mask-image:url(${logoSrc});mask-image:url(${logoSrc})"></div></div></div>`;
 
     const birdSvg =
@@ -57,17 +45,17 @@ export default function BrandIntro() {
     let fxHtml =
       '<div class="sweep"></div><div class="sparks">' +
       Array.from(
-        { length: 26 },
+        { length: 8 },
         (_, i) =>
-          `<i style="--x:${(i * 37 + 9) % 100}%;--s:${3 + ((i * 5) % 8)}px;--d:${
-            5 + ((i * 3) % 6)
-          }s;--dl:${(3.7 + (i % 9) * 0.45).toFixed(2)}s"></i>`
+          `<i style="--x:${(i * 13 + 7) % 94}%;--s:${4 + (i % 4) * 2}px;--d:${
+            3.5 + (i % 3)
+          }s;--dl:${(1.1 + (i % 4) * 0.35).toFixed(2)}s"></i>`
       ).join('') +
       '</div><div class="birds">';
-    for (let i = 0; i < 7; i++) {
-      fxHtml += `<span style="--y:${8 + ((i * 7) % 26)}%;--s:${14 + ((i * 5) % 16)}px;--d:${
-        7 + (i % 3) * 1.4
-      }s;--dl:${(3.9 + i * 0.55).toFixed(2)}s">${birdSvg}</span>`;
+    for (let i = 0; i < 4; i++) {
+      fxHtml += `<span style="--y:${10 + i * 7}%;--s:${15 + (i % 3) * 4}px;--d:${
+        5 + (i % 2) * 1.2
+      }s;--dl:${(1.3 + i * 0.4).toFixed(2)}s">${birdSvg}</span>`;
     }
     fxHtml += '</div>';
 
@@ -104,16 +92,22 @@ export default function BrandIntro() {
       document.body.appendChild(pgb);
     }
 
+    let scrollTick = false;
     const onScroll = () => {
-      const doc = document.documentElement;
-      pgb.style.width =
-        (doc.scrollTop / Math.max(1, doc.scrollHeight - window.innerHeight)) * 100 + '%';
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        const doc = document.documentElement;
+        const ratio = doc.scrollTop / Math.max(1, doc.scrollHeight - window.innerHeight);
+        pgb.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio)).toFixed(4)})`;
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // Scroll reveal IntersectionObserver
     const revealSelector =
-      '.premium-card, main h1, main h2, main h3, main [class*="rounded-3xl"], main [class*="rounded-2xl"], main img[class*="object-cover"], footer h4';
+      '.premium-card, main h1, main h2, main h3, footer h4';
     let ioStarted = false;
     const pending = new Set();
 
@@ -130,16 +124,19 @@ export default function BrandIntro() {
                 '--ulm',
                 getComputedStyle(el).textAlign === 'center' ? '10px auto 0' : '10px 0 0'
               );
-              setTimeout(() => el.classList.add('hx-ulon'), 60);
+              setTimeout(() => el.classList.add('hx-ulon'), 40);
             }
-            setTimeout(() => el.removeAttribute('data-rv'), 1300);
+            setTimeout(() => el.removeAttribute('data-rv'), 900);
           }
         }),
-      { threshold: 0.01, rootMargin: '120px 0px' }
+      { threshold: 0.01, rootMargin: '140px 0px' }
     );
 
     const registerReveal = (node) => {
-      if (node.nodeType !== 1) return;
+      if (!node || node.nodeType !== 1) return;
+      if (node.closest && node.closest('header,[class*="fixed"],#sp,#home,.st-t,[data-no-rv]')) {
+        return;
+      }
       const targets = [
         ...(node.matches && node.matches(revealSelector) ? [node] : []),
         ...(node.querySelectorAll ? node.querySelectorAll(revealSelector) : [])
@@ -154,8 +151,8 @@ export default function BrandIntro() {
         }
         el.dataset.rvd = '1';
         const idx = el.parentNode ? [...el.parentNode.children].indexOf(el) : 0;
-        el.style.setProperty('--rd', Math.min(idx, 5) * 0.08 + 's');
-        el.style.setProperty('--rtx', (idx % 3 === 0 ? -34 : idx % 3 === 2 ? 34 : 0) + 'px');
+        el.style.setProperty('--rd', Math.min(idx, 4) * 0.05 + 's');
+        el.style.setProperty('--rtx', (idx % 3 === 0 ? -24 : idx % 3 === 2 ? 24 : 0) + 'px');
         el.setAttribute('data-rv', 'out');
         if (ioStarted) io.observe(el);
         else pending.add(el);
@@ -163,8 +160,23 @@ export default function BrandIntro() {
     };
 
     const rootEl = document.getElementById('root');
+    const pendingNodes = new Set();
+    let moScheduled = false;
+    const flushMutations = () => {
+      moScheduled = false;
+      pendingNodes.forEach(registerReveal);
+      pendingNodes.clear();
+    };
     const mo = new MutationObserver((muts) => {
-      muts.forEach((m) => m.addedNodes.forEach(registerReveal));
+      muts.forEach((m) =>
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) pendingNodes.add(n);
+        })
+      );
+      if (pendingNodes.size > 0 && !moScheduled) {
+        moScheduled = true;
+        requestAnimationFrame(flushMutations);
+      }
     });
     if (rootEl) {
       mo.observe(rootEl, { childList: true, subtree: true });
@@ -183,10 +195,11 @@ export default function BrandIntro() {
       pending.clear();
       hideTimer = setTimeout(() => {
         sp.classList.add('off');
-      }, 1150);
+        sp.remove();
+      }, 680);
     };
 
-    const autoTimer = setTimeout(finishIntro, 8700);
+    const autoTimer = setTimeout(finishIntro, 3200);
     const skipBtn = sp.querySelector('#spskip');
     if (skipBtn) {
       skipBtn.onclick = () => {
@@ -195,24 +208,37 @@ export default function BrandIntro() {
       };
     }
 
-    // 3D tilt effect on .premium-card
+    // Lightweight rAF-throttled 3D tilt effect on .premium-card
     const isFinePointer = window.matchMedia('(pointer:fine)').matches;
+    let tiltRaf = false;
+    let lastTiltCard = null;
     const onMouseMove = (e) => {
-      const card = e.target.closest && e.target.closest('.premium-card');
-      if (!card || card.hasAttribute('data-rv')) return;
-      const rect = card.getBoundingClientRect();
-      const rx = (e.clientX - rect.left) / rect.width;
-      const ry = (e.clientY - rect.top) / rect.height;
-      card.style.setProperty('--mx', rx * 100 + '%');
-      card.style.setProperty('--my', ry * 100 + '%');
-      card.style.transform = `perspective(900px) rotateX(${(0.5 - ry) * 7}deg) rotateY(${
-        (rx - 0.5) * 9
-      }deg) translateY(-6px)`;
+      if (tiltRaf) return;
+      const target = e.target;
+      const cx = e.clientX;
+      const cy = e.clientY;
+      tiltRaf = true;
+      requestAnimationFrame(() => {
+        tiltRaf = false;
+        const card = target.closest && target.closest('.premium-card');
+        if (!card || card.hasAttribute('data-rv')) return;
+        if (lastTiltCard && lastTiltCard !== card) lastTiltCard.style.transform = '';
+        lastTiltCard = card;
+        const rect = card.getBoundingClientRect();
+        const rx = (cx - rect.left) / rect.width;
+        const ry = (cy - rect.top) / rect.height;
+        card.style.setProperty('--mx', rx * 100 + '%');
+        card.style.setProperty('--my', ry * 100 + '%');
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - ry) * 6}deg) rotateY(${
+          (rx - 0.5) * 8
+        }deg) translateY(-5px)`;
+      });
     };
     const onMouseOut = (e) => {
       const card = e.target.closest && e.target.closest('.premium-card');
       if (card && !card.contains(e.relatedTarget)) {
         card.style.transform = '';
+        if (lastTiltCard === card) lastTiltCard = null;
       }
     };
     if (isFinePointer) {

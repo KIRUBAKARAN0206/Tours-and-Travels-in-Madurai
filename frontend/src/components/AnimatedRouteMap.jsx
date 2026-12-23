@@ -99,7 +99,7 @@ export default function AnimatedRouteMap({ routes = [] }) {
   const activeRoute = activeStop >= 0 ? sortedRoutes[activeStop] : null;
 
   return (
-    <div className="st-t" ref={wrapRef} style={{ height: `${sortedRoutes.length * 70 + 120}vh` }}>
+    <div className="st-t" ref={wrapRef} style={{ height: `${sortedRoutes.length * 46 + 100}vh` }}>
       <div className="st-s ps-map">
         <div className="ps-head">
           <span className="st-k">Route map</span>

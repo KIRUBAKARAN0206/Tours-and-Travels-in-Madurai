@@ -36,13 +36,10 @@ export default function HeroSection({ lang, vehicles = [] }) {
   const [confirmed, setConfirmed] = useState(null);
 
   useEffect(() => {
-    let timer;
     let observer;
     const activate = () => {
-      timer = setTimeout(() => {
-        setSlideIdx(0);
-        setReady(true);
-      }, 1800);
+      setSlideIdx(0);
+      setReady(true);
     };
 
     if (document.body.classList.contains('go')) {
@@ -58,7 +55,6 @@ export default function HeroSection({ lang, vehicles = [] }) {
     }
 
     return () => {
-      clearTimeout(timer);
       if (observer) observer.disconnect();
     };
   }, []);
@@ -160,7 +156,7 @@ export default function HeroSection({ lang, vehicles = [] }) {
       <button
         type="button"
         onClick={prevSlide}
-        className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/85 hover:bg-amber-400 text-slate-900 shadow-xl items-center justify-center transition-all hover:scale-110 active:scale-95 backdrop-blur-sm cursor-pointer"
+        className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-amber-400 text-slate-900 shadow-xl items-center justify-center transition-transform hover:scale-110 active:scale-95 cursor-pointer"
         aria-label="Previous image"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -169,7 +165,7 @@ export default function HeroSection({ lang, vehicles = [] }) {
       <button
         type="button"
         onClick={nextSlide}
-        className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/85 hover:bg-amber-400 text-slate-900 shadow-xl items-center justify-center transition-all hover:scale-110 active:scale-95 backdrop-blur-sm cursor-pointer"
+        className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-amber-400 text-slate-900 shadow-xl items-center justify-center transition-transform hover:scale-110 active:scale-95 cursor-pointer"
         aria-label="Next image"
       >
         <ChevronRight className="w-6 h-6" />
@@ -188,17 +184,17 @@ export default function HeroSection({ lang, vehicles = [] }) {
       <div key={'wp' + slideIdx} className="hx-wipe" aria-hidden="true" />
 
       <div className="hx-fx" aria-hidden="true">
-        {[0, 1, 2].map((b) => (
-          <b key={'b' + b} style={{ '--x': 18 + b * 30 + '%', '--dl': -b * 2 + 's' }} />
+        {[0, 1].map((b) => (
+          <b key={'b' + b} style={{ '--x': 24 + b * 42 + '%', '--dl': -b * 2.5 + 's' }} />
         ))}
-        {Array.from({ length: 16 }).map((_, idx) => (
+        {Array.from({ length: 6 }).map((_, idx) => (
           <i
             key={idx}
             style={{
-              '--x': ((idx * 37 + 8) % 100) + '%',
-              '--s': 4 + ((idx * 7) % 9) + 'px',
-              '--d': 9 + ((idx * 3) % 9) + 's',
-              '--dl': -idx * 1.4 + 's'
+              '--x': ((idx * 37 + 12) % 92) + '%',
+              '--s': 5 + ((idx * 5) % 7) + 'px',
+              '--d': 10 + (idx % 4) * 2 + 's',
+              '--dl': -idx * 1.6 + 's'
             }}
           />
         ))}
