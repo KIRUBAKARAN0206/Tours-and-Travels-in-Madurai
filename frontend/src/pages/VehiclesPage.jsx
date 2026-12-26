@@ -17,7 +17,7 @@ export default function VehiclesPage({ lang, catalog }) {
         title={tr.vehiclesTitle}
         subtitle="Low price Sedan taxi (Swift Dzire & Etios 4 seater), 7 seater Innova Crysta hire in Madurai, and 12 & 17 seater luxury Tempo Traveller rentals."
         badge="Zero Hidden Charges"
-        bgImage="/images/hero/madurai_city_by_night.webp"
+        bgImage="/images/hero/madurai_city_by_night.jpg"
       />
 
       <ScrollFleetShowcase vehicles={vehicles} />

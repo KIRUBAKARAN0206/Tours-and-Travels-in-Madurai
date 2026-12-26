@@ -5,7 +5,7 @@ const MADURAI_ORIGIN_IMAGES = {
   'madurai-coimbatore': '/images/hero/thirumalai_nayakkar_mahal.webp',
   'madurai-kanyakumari': '/images/hero/meenakshi_gopuram_sunset.webp',
   'madurai-chennai': '/images/hero/madurai_skyline.webp',
-  'madurai-bangalore': '/images/hero/madurai_city_by_night.webp',
+  'madurai-bangalore': '/images/hero/madurai_city_by_night.jpg',
   'madurai-trichy': '/images/hero/meenakshi_amman_temple.webp',
   'madurai-salem': '/images/hero/madurai_skyline.webp',
   'madurai-pondicherry': '/images/hero/thirumalai_nayakkar_mahal.webp',

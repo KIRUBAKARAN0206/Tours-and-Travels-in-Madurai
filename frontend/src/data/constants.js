@@ -28,8 +28,8 @@ export const HERO_SLIDES = [
     desc: 'Explore Indo-Saracenic grandeur, giant pillars and the evening light and sound show in comfort.'
   },
   {
-    image: '/images/hero/madurai_city_by_night.webp',
-    pos: '50% 40%',
+    image: '/images/hero/madurai_city_by_night.jpg',
+    pos: 'center center',
     place: 'Madurai City by Night',
     sub: 'The Sleepless Temple City',
     tag: 'City Sightseeing Packages',
