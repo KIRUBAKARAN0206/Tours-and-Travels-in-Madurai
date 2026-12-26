@@ -23,40 +23,44 @@ export default function BrandIntro() {
 
     let html = '<button id="spskip" type="button">Skip &rsaquo;</button><div class="strips">';
     html += `<img class="sp-bg-img" src="${templeSrc}" alt="Meenakshi Amman Temple Madurai" decoding="sync" fetchpriority="high" />`;
-    html += '</div><div class="vg"></div><div class="fr"></div>';
+    html += '</div><div class="fr"></div>';
 
+    const bands = [
+      [54, 30],
+      [69, 26.5],
+      [73, 12],
+      [88.2, 4]
+    ];
     html +=
       '<div class="lg"><div class="dust">' +
       Array.from(
-        { length: 4 },
+        { length: 6 },
         (_, i) =>
-          `<i style="--x:${(i * 23 + 12) % 90}%;--s:${4 + (i % 4) * 2}px;--d:${
-            4 + (i % 3)
+          `<i style="--x:${(i * 17 + 10) % 92}%;--s:${4 + (i % 4) * 2}px;--d:${
+            4.5 + (i % 3)
           }s;--dl:${(-i * 0.7).toFixed(2)}s"></i>`
       ).join('') +
       '</div>';
 
     html += `<div class="lgw"><div class="emb"><div class="ei"><img src="${logoSrc}" alt="Tours and Travels in Madurai" decoding="sync"></div></div>`;
+    bands.forEach((b, i) => {
+      html += `<div class="bd" style="clip-path:inset(${b[0]}% 0 ${b[1]}% 0);--t:${(
+        0.55 +
+        i * 0.16
+      ).toFixed(2)}s"><img src="${logoSrc}" alt="" decoding="sync"></div>`;
+    });
     html += `<div class="shn" style="-webkit-mask-image:url(${logoSrc});mask-image:url(${logoSrc})"></div></div></div>`;
 
-    const birdSvg =
-      '<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M0 8Q6 -2 12 6Q18 -2 24 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
-    let fxHtml =
-      '<div class="sweep"></div><div class="sparks">' +
+    const fxHtml =
+      '<div class="sparks">' +
       Array.from(
-        { length: 8 },
+        { length: 6 },
         (_, i) =>
-          `<i style="--x:${(i * 13 + 7) % 94}%;--s:${4 + (i % 4) * 2}px;--d:${
-            3.5 + (i % 3)
-          }s;--dl:${(1.1 + (i % 4) * 0.35).toFixed(2)}s"></i>`
+          `<i style="--x:${(i * 17 + 10) % 92}%;--s:${4 + (i % 3) * 2}px;--d:${
+            4 + (i % 3)
+          }s;--dl:${(2.1 + (i % 4) * 0.35).toFixed(2)}s"></i>`
       ).join('') +
-      '</div><div class="birds">';
-    for (let i = 0; i < 4; i++) {
-      fxHtml += `<span style="--y:${10 + i * 7}%;--s:${15 + (i % 3) * 4}px;--d:${
-        5 + (i % 2) * 1.2
-      }s;--dl:${(1.3 + i * 0.4).toFixed(2)}s">${birdSvg}</span>`;
-    }
-    fxHtml += '</div>';
+      '</div>';
 
     sp.innerHTML = html;
     sp.querySelector('.fr').insertAdjacentHTML('beforebegin', fxHtml);
@@ -198,7 +202,7 @@ export default function BrandIntro() {
       }, 680);
     };
 
-    const autoTimer = setTimeout(finishIntro, 3200);
+    const autoTimer = setTimeout(finishIntro, 4850);
     const skipBtn = sp.querySelector('#spskip');
     if (skipBtn) {
       skipBtn.onclick = () => {
