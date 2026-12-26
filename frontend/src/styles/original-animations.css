@@ -10,8 +10,11 @@ body:not(.go){overflow:hidden}
 #sp{transition:opacity 1.1s cubic-bezier(.4,0,.2,1),filter 1.1s cubic-bezier(.4,0,.2,1)!important}
 #sp.open{opacity:0!important;filter:blur(22px)!important;pointer-events:none!important}
 #sp .strips{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;animation:none!important}
-#sp .sp-bg-img{width:100%;height:100%;object-fit:cover;object-position:62% 45%;display:block;pointer-events:none}
-@media (min-width:768px){#sp .sp-bg-img{object-position:center center}}
+#sp .sp-bg-img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;pointer-events:none}
+@media (max-width:767px){
+  #sp .strips{background:radial-gradient(circle at 10% 8%,#f6ebda 0%,rgba(246,235,218,0) 48%),linear-gradient(110deg,#e7d1bc 0%,#aeb9c9 52%,#799ec4 100%)}
+  #sp .sp-bg-img{position:absolute;left:0;bottom:0;width:100%;height:67%;object-fit:cover;object-position:54% bottom;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+}
 #sp .strips:after{content:none!important;display:none!important}
 .st-s.rl{contain:layout style paint}
 .rl-bg{will-change:transform,opacity;backface-visibility:hidden}
@@ -35,11 +38,13 @@ body:not(.go){overflow:hidden}
 .ps-cars img{height:100%!important;width:auto!important;max-width:78vw;object-fit:contain}
 .ps-spec{bottom:40px}
 
-@media (max-width:640px){
-  #sp .bn{left:4vw;right:4vw;width:auto;padding:6vh 0 0;align-items:center;text-align:center}
-  #sp .bn .l1{font-size:clamp(1.3rem,5.8vw,1.9rem)}
-  #sp .bn .l2{font-size:clamp(.8rem,3.4vw,1.15rem);letter-spacing:.14em}
+@media (max-width:767px){
+  #sp .bn{left:4vw;right:4vw;width:auto;padding:9.5vh 0 0;align-items:center;text-align:center}
+  #sp .bn .l1{font-size:clamp(1.35rem,6vw,2.1rem)}
+  #sp .bn .l2{font-size:clamp(.82rem,3.5vw,1.2rem);letter-spacing:.14em}
   #sp .bn .ln{margin:8px auto 6px}
+}
+@media (max-width:640px){
   .ps-cars{top:92px!important;bottom:246px!important}
   .ps-fleet .ps-head .st-h{font-size:1.55rem}
   .ps-bars{gap:8px;flex-wrap:nowrap;margin-top:8px}
